@@ -1,7 +1,8 @@
 'use client';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { useRef, useState } from 'react';
 import { projects, type Project } from '@/lib/projects';
+import { useSkillFilter, projectMatchesSkill } from '@/lib/skillFilter';
 
 const accentMap = {
   ember: { color: '#ff5436', text: 'text-ember', border: 'hover:border-ember/60', bg: 'bg-ember/5' },
@@ -14,6 +15,11 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const [transform, setTransform] = useState('translate(0px, 0px)');
   const accent = accentMap[project.accent];
+  const { activeSkill } = useSkillFilter();
+
+  const isFiltered = activeSkill !== null;
+  const isMatch = isFiltered && projectMatchesSkill(project.stack, activeSkill);
+  const isDimmed = isFiltered && !isMatch;
 
   const handleMouseMove = (e: React.MouseEvent) => {
     if (!ref.current) return;
@@ -32,21 +38,41 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       ref={ref}
       initial={{ opacity: 0, y: 60 }}
       whileInView={{ opacity: 1, y: 0 }}
+      animate={{
+        opacity: isDimmed ? 0.25 : 1,
+        scale: isMatch ? 1.015 : 1,
+      }}
       transition={{ duration: 0.7, delay: (index % 4) * 0.06, ease: [0.22, 1, 0.36, 1] }}
       viewport={{ once: true, margin: '-80px' }}
       onMouseMove={handleMouseMove}
       onMouseLeave={reset}
       data-cursor="hover"
-      className={`relative group border border-white/8 rounded-2xl p-6 md:p-8 bg-gradient-to-br from-white/[0.02] to-transparent ${accent.border} transition-colors duration-500 overflow-hidden ${
+      className={`relative group border rounded-2xl p-6 md:p-8 bg-gradient-to-br from-white/[0.02] to-transparent transition-all duration-500 overflow-hidden ${
+        isMatch ? 'border-current' : isDimmed ? 'border-white/5' : `border-white/8 ${accent.border}`
+      } ${
         isLarge ? 'lg:col-span-2 lg:row-span-1' : ''
       }`}
-      style={{ minHeight: isLarge ? 360 : 320 }}
+      style={{
+        minHeight: isLarge ? 360 : 320,
+        boxShadow: isMatch ? `0 0 0 1px ${accent.color}, 0 0 60px -10px ${accent.color}80` : undefined,
+        borderColor: isMatch ? accent.color : undefined,
+      }}
     >
-      {/* Accent glow blob */}
-      <div
-        className="absolute -top-20 -right-20 w-60 h-60 rounded-full opacity-0 group-hover:opacity-30 blur-3xl transition-opacity duration-700 pointer-events-none"
-        style={{ background: accent.color }}
-      />
+      {/* Persistent match glow when filtered */}
+      {isMatch && (
+        <div
+          className="absolute -top-20 -right-20 w-60 h-60 rounded-full blur-3xl pointer-events-none"
+          style={{ background: accent.color, opacity: 0.25 }}
+        />
+      )}
+
+      {/* Hover glow (only when not filtered) */}
+      {!isFiltered && (
+        <div
+          className="absolute -top-20 -right-20 w-60 h-60 rounded-full opacity-0 group-hover:opacity-30 blur-3xl transition-opacity duration-700 pointer-events-none"
+          style={{ background: accent.color }}
+        />
+      )}
 
       {/* Number + category */}
       <div className="flex items-start justify-between mb-6 relative" style={{ transform }}>
@@ -71,14 +97,22 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 
       {/* Stack pills */}
       <div className="flex flex-wrap gap-2 mb-6">
-        {project.stack.map((s) => (
-          <span
-            key={s}
-            className="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 border border-white/10 rounded-full text-cream/60"
-          >
-            {s}
-          </span>
-        ))}
+        {project.stack.map((s) => {
+          const pillMatches = isFiltered && projectMatchesSkill([s], activeSkill);
+          return (
+            <span
+              key={s}
+              className="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 border rounded-full transition-all duration-300"
+              style={{
+                borderColor: pillMatches ? accent.color : 'rgba(255,255,255,0.1)',
+                color: pillMatches ? accent.color : 'rgba(244,237,228,0.6)',
+                background: pillMatches ? `${accent.color}15` : 'transparent',
+              }}
+            >
+              {s}
+            </span>
+          );
+        })}
       </div>
 
       {/* Links */}
@@ -112,11 +146,16 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 }
 
 export default function Projects() {
+  const { activeSkill, setActiveSkill } = useSkillFilter();
+  const matchCount = activeSkill
+    ? projects.filter((p) => projectMatchesSkill(p.stack, activeSkill)).length
+    : 0;
+
   return (
     <section id="work" className="relative py-32 md:py-44 px-6 md:px-10">
       <div className="max-w-[1600px] mx-auto">
         {/* Section header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 md:mb-24 gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
           <div>
             <div className="font-mono text-xs uppercase tracking-[0.25em] text-ember mb-4 flex items-center gap-3">
               <span>(02)</span>
@@ -136,6 +175,40 @@ export default function Projects() {
             → All on GitHub
           </a>
         </div>
+
+        {/* Filter banner */}
+        <AnimatePresence>
+          {activeSkill && (
+            <motion.div
+              initial={{ opacity: 0, y: -10, height: 0 }}
+              animate={{ opacity: 1, y: 0, height: 'auto' }}
+              exit={{ opacity: 0, y: -10, height: 0 }}
+              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+              className="mb-10 overflow-hidden"
+            >
+              <div className="flex items-center justify-between gap-4 p-5 border border-ember/30 rounded-2xl bg-ember/[0.04]">
+                <div className="flex items-baseline gap-4 flex-wrap">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-ember">
+                    Filtering by skill
+                  </span>
+                  <span className="font-display text-2xl md:text-3xl text-cream italic">
+                    {activeSkill}
+                  </span>
+                  <span className="font-mono text-xs text-cream/50">
+                    {matchCount} {matchCount === 1 ? 'project' : 'projects'}
+                  </span>
+                </div>
+                <button
+                  onClick={() => setActiveSkill(null)}
+                  data-cursor="hover"
+                  className="font-mono text-xs uppercase tracking-[0.18em] text-cream/70 hover:text-cream px-3 py-2 border border-white/15 rounded-full hover:border-cream/40 transition-all flex items-center gap-2 shrink-0"
+                >
+                  Clear <span className="text-base leading-none">×</span>
+                </button>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         {/* Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-5">

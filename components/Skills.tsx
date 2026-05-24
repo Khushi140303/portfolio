@@ -1,6 +1,7 @@
 'use client';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState } from 'react';
+import { useSkillFilter } from '@/lib/skillFilter';
 
 type Category = 'Languages' | 'ML & AI' | 'Big Data' | 'Cloud & Tools' | 'Data Science';
 
@@ -54,6 +55,16 @@ const categories = Object.keys(skills) as Category[];
 
 export default function Skills() {
   const [active, setActive] = useState<Category>('Languages');
+  const { activeSkill, setActiveSkill } = useSkillFilter();
+
+  const handleSkillClick = (skillName: string) => {
+    setActiveSkill(skillName);
+    // Smooth scroll to projects after a tiny delay so the highlight is visible
+    setTimeout(() => {
+      const el = document.getElementById('work');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 100);
+  };
 
   return (
     <section id="skills" className="relative py-32 md:py-44 px-6 md:px-10 pinstripe">
@@ -70,7 +81,7 @@ export default function Skills() {
             </h2>
             <p className="text-cream/60 text-base md:text-lg leading-relaxed max-w-sm">
               A working catalog of what I reach for daily and what I've shipped to production.
-              Hover a category to switch.
+              Click any skill to see the projects that use it.
             </p>
 
             {/* Category tabs */}
@@ -115,16 +126,29 @@ export default function Skills() {
                 className="space-y-5"
               >
                 {skills[active].map((s, i) => (
-                  <motion.div
+                  <motion.button
                     key={s.name}
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: i * 0.05 }}
-                    className="group"
+                    onClick={() => handleSkillClick(s.name)}
+                    data-cursor="hover"
+                    className={`group w-full text-left transition-all duration-300 ${
+                      activeSkill === s.name ? 'opacity-100' : 'opacity-100 hover:opacity-100'
+                    }`}
                   >
                     <div className="flex justify-between items-baseline mb-2">
-                      <span className="font-display text-2xl md:text-3xl text-cream">{s.name}</span>
-                      <span className="font-mono text-xs text-cream/40">{s.level}</span>
+                      <span className={`font-display text-2xl md:text-3xl transition-colors ${
+                        activeSkill === s.name ? 'text-ember' : 'text-cream group-hover:text-ember'
+                      }`}>
+                        {s.name}
+                      </span>
+                      <div className="flex items-center gap-3">
+                        <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-cream/30 opacity-0 group-hover:opacity-100 transition-opacity">
+                          See projects →
+                        </span>
+                        <span className="font-mono text-xs text-cream/40">{s.level}</span>
+                      </div>
                     </div>
                     <div className="h-px bg-white/10 relative overflow-hidden">
                       <motion.div
@@ -134,7 +158,7 @@ export default function Skills() {
                         className="absolute top-0 left-0 h-[2px] bg-ember -mt-[0.5px]"
                       />
                     </div>
-                  </motion.div>
+                  </motion.button>
                 ))}
               </motion.div>
             </AnimatePresence>
