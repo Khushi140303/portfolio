@@ -33,7 +33,7 @@ const experiences = [
     location: 'Jamshedpur, India',
     period: 'Dec 2025 to Jan 2026',
     bullets: [
-      'Sped up product lookup from about 2 minutes to under 1 for 25+ staff and customers by gathering requirements on site, then building and deploying a Flask catalog web app with 4 REST APIs, role-based login, an admin panel and pytest tests.',
+      'Sped up product lookup from about 2 minutes to under 1 for 25+ staff and customers across 4,700+ device models by gathering requirements on site, then building and deploying a Flask catalog web app with 4 REST APIs, role-based login, an admin panel and pytest tests.',
       'Onboarded 10+ staff to the system by training them on site after launch.',
       'Hosted the system in-house for staff and customers by deploying and configuring the Flask app on Galaxy Infocom\'s own server.',
     ],
