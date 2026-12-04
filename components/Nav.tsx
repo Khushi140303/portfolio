@@ -54,7 +54,7 @@ export default function Nav() {
             <span className="text-ember">↓</span> Resume
           </a>
           <a
-            href="mailto:ka2653@nyu.edu"
+            href="mailto:khushiagarwal3902@gmail.com"
             className="font-mono text-xs uppercase tracking-[0.18em] px-4 py-2 border border-cream/20 rounded-full hover:bg-cream hover:text-ink transition-all duration-300"
           >
             Let's talk

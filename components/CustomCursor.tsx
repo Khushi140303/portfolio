@@ -1,56 +1,85 @@
 'use client';
 import { useEffect, useRef } from 'react';
 
+/*
+  Liquid cursor. A chain of blobs follows the mouse, each one lagging the one
+  before it. An SVG "goo" filter blurs them together and sharpens the edge
+  again, so they stretch, merge and split like a drop of liquid.
+  Hovering a link or card swells the head of the drop.
+*/
+
+const BLOBS = 9;
+
 export default function CustomCursor() {
-  const ref = useRef<HTMLDivElement>(null);
+  const wrap = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const cursor = ref.current;
-    if (!cursor) return;
-
-    // Hide on touch devices
+    const root = wrap.current;
+    if (!root) return;
     if (window.matchMedia('(pointer: coarse)').matches) {
-      cursor.style.display = 'none';
+      root.style.display = 'none';
       return;
     }
-
-    let mouseX = 0, mouseY = 0;
-    let cursorX = 0, cursorY = 0;
-    let rafId: number;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const dots = Array.from(root.querySelectorAll<HTMLDivElement>('.goo-blob'));
+    const pts = dots.map(() => ({ x: -100, y: -100 }));
+    let mx = -100, my = -100;
+    let hover = false;
+    let raf = 0;
 
     const onMove = (e: MouseEvent) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
+      mx = e.clientX;
+      my = e.clientY;
     };
-
-    const animate = () => {
-      // Lerp for smooth follow
-      cursorX += (mouseX - cursorX) * 0.22;
-      cursorY += (mouseY - cursorY) * 0.22;
-      cursor.style.left = `${cursorX}px`;
-      cursor.style.top = `${cursorY}px`;
-      rafId = requestAnimationFrame(animate);
-    };
-
     const onOver = (e: MouseEvent) => {
-      const target = e.target as HTMLElement;
-      if (target.closest('a, button, [data-cursor="hover"]')) {
-        cursor.classList.add('hover');
-      } else {
-        cursor.classList.remove('hover');
-      }
+      hover = !!(e.target as HTMLElement).closest('a, button, [data-cursor="hover"]');
+    };
+    const onLeave = () => {
+      mx = my = -100;
+    };
+
+    const tick = () => {
+      let x = mx, y = my;
+      pts.forEach((p, i) => {
+        const ease = reduced ? 1 : i === 0 ? 0.35 : 0.42;
+        p.x += (x - p.x) * ease;
+        p.y += (y - p.y) * ease;
+        const base = i === 0 ? (hover ? 46 : 18) : Math.max(4, 16 - i * 1.4);
+        dots[i].style.transform = `translate(${p.x - base / 2}px, ${p.y - base / 2}px)`;
+        dots[i].style.width = dots[i].style.height = `${base}px`;
+        x = p.x;
+        y = p.y;
+      });
+      raf = requestAnimationFrame(tick);
     };
 
     window.addEventListener('mousemove', onMove);
     window.addEventListener('mouseover', onOver);
-    rafId = requestAnimationFrame(animate);
-
+    document.addEventListener('mouseleave', onLeave);
+    raf = requestAnimationFrame(tick);
     return () => {
       window.removeEventListener('mousemove', onMove);
       window.removeEventListener('mouseover', onOver);
-      cancelAnimationFrame(rafId);
+      document.removeEventListener('mouseleave', onLeave);
+      cancelAnimationFrame(raf);
     };
   }, []);
 
-  return <div ref={ref} className="custom-cursor" />;
+  return (
+    <>
+      <svg width="0" height="0" className="absolute" aria-hidden="true">
+        <defs>
+          <filter id="goo">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur" />
+            <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" />
+          </filter>
+        </defs>
+      </svg>
+      <div ref={wrap} className="goo-cursor" aria-hidden="true">
+        {Array.from({ length: BLOBS }, (_, i) => (
+          <div key={i} className="goo-blob" />
+        ))}
+      </div>
+    </>
+  );
 }

@@ -57,9 +57,10 @@ export default function About() {
                   Currently
                 </div>
                 <p className="text-cream/80 text-base md:text-lg leading-relaxed">
-                  Pursuing a Master's in Computer Science at <span className="text-cream">NYU Tandon</span>{' '}
-                  (graduating May 2027). Engineering full-stack HubSpot CMS work at GoElite and
-                  administering data science & LeetCode bootcamps at NYU Tandon Career Hub.
+                  Finishing a Master's in Computer Science at <span className="text-cream">NYU Tandon</span>{' '}
+                  (May 2027). At GoElite I built the job-board API behind its mobile apps, the data
+                  pipelines behind its dashboards, and two production AI agents. I also run NYU
+                  Tandon's data science and LeetCode bootcamps.
                 </p>
               </motion.div>
 
@@ -73,9 +74,9 @@ export default function About() {
                   Researching
                 </div>
                 <p className="text-cream/80 text-base md:text-lg leading-relaxed">
-                  Quantitative strategies for commodity price prediction. Binary classifiers
-                  (SVM, KNN, neural nets, ARIMAX) for WTI crude oil direction, and
-                  momentum-based strategies (TSMOM, MAC) for investment design.
+                  Quantitative strategies for commodity prices in NYU's VIP program: four classifiers
+                  (SVM, KNN, neural net, ARIMAX) for WTI crude oil direction, plus momentum
+                  strategies (TSMOM, MAC).
                 </p>
               </motion.div>
 
@@ -89,9 +90,9 @@ export default function About() {
                   Previously
                 </div>
                 <p className="text-cream/80 text-base md:text-lg leading-relaxed">
-                  Built distributed ETL pipelines in Scala/Spark on GCP, deployed full-stack
-                  scheduling platforms on AWS, and shipped emotion-detection CNNs for audio.
-                  Presidential Honors Scholar at NYU with research on ML-based box office prediction.
+                  Built a Flask catalog system for Galaxy Infocom, automated resume screening at
+                  Mitsui, and TA'd Causal Inference for 185 students. Presidential Honors Scholar
+                  at NYU with ML/NLP research on box office prediction.
                 </p>
               </motion.div>
 

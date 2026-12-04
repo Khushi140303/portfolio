@@ -3,14 +3,16 @@ import { motion } from 'framer-motion';
 
 const experiences = [
   {
-    company: 'GoElite, Inc',
+    company: 'GoElite, Inc.',
     role: 'Software Engineering Intern',
-    location: 'Remote, moving to Pasadena, CA for the summer (May to Aug 2026)',
-    period: 'Jan 2026 to Present',
+    location: 'Pasadena, CA',
+    period: 'Jan 2026 to Dec 2026',
     bullets: [
-      'Develop custom modules and dynamic components in HubSpot CMS using JavaScript, HTML/CSS, and backend logic for reusable, scalable page architecture.',
-      'Build content pipelines and modular tooling to support structured content workflows and improve maintainability across production deployments.',
-      'Lead university detail page template work integrating six HubDB tables with client-side filtering, sticky subnav, and accordion program cards.',
+      'Cut median first reply to new leads from about a day to 2 minutes across 142 leads by building a production WhatsApp agent on Claude and HubSpot that answers only from GoElite\'s school data.',
+      'Reduced dashboard build time per tab from about 20 hours to under 5, with 31 of 38 numbers matching a trusted figure first time, by building a production Claude agent that writes BigQuery SQL and checks each metric before publishing.',
+      'Delivered 5,000+ live job listings to GoElite\'s iOS and Android OPT app by building a Flask REST API on Cloud Run and Cloud SQL (PostgreSQL) with 13 filters and full-text search.',
+      'Replaced about 5 hours of weekly manual reporting by building 20+ scheduled Python pipelines that pull from 6 external APIs into a 30+ table BigQuery warehouse.',
+      'Recovered a 16% enrollment undercount and cut failed sync jobs by 90% by tracing duplicate records from partner universities\' batch syncs, then shipping a schema fix plus retry/backoff.',
     ],
   },
   {
@@ -19,28 +21,39 @@ const experiences = [
     location: 'Brooklyn, NY',
     period: 'Sep 2025 to Present',
     bullets: [
-      'Built Python automation scripts and Google Sheets dashboards to manage attendance and performance analytics for 100+ graduate students across two technical bootcamps.',
-      'Designed standardized feedback workflows between mentors and judges, improving review turnaround and operational efficiency.',
+      'Tracked attendance and project milestones for 500+ graduate students over 3 semesters by running each cohort from setup to final presentations.',
+      'Trimmed admin work by 40% by building Python and Google Sheets automations and dashboards.',
+      'Secured 54 industry judges from 110+ alumni contacted by running direct outreach for midpoint and final presentations.',
     ],
   },
   {
-    company: 'Galaxy Infocom Pvt Ltd',
-    role: 'Full Stack Developer',
+    company: 'Galaxy Infocom Pvt. Ltd.',
+    role: 'Full-Stack Developer (Winter Internship)',
     location: 'Jamshedpur, India',
-    period: 'Dec 2025 to Feb 2026',
+    period: 'Dec 2025 to Jan 2026',
     bullets: [
-      'Designed and developed a full-stack inventory and product catalog system using Flask for device comparison across models, pricing, and technical features.',
-      'Implemented backend APIs and structured database models for inventory tracking and catalog management.',
+      'Sped up product lookup from about 2 minutes to under 1 for 25+ staff and customers by gathering requirements on site, then building and deploying a Flask catalog web app with 4 REST APIs, role-based login, an admin panel and pytest tests.',
+      'Onboarded 10+ staff to the system by training them on site after launch.',
     ],
   },
   {
-    company: 'Mitsui & Co. India Pvt. Ltd',
+    company: 'Mitsui & Co. India Pvt. Ltd.',
     role: 'Human Resources Data Intern',
     location: 'New Delhi, India',
-    period: 'May 2025 to Jul 2025',
+    period: 'May 2025 to Sep 2025',
     bullets: [
-      'Built Python automation for resume parsing and duplicate detection using pandas and regex across structured recruitment datasets.',
-      'Developed hiring analytics dashboards tracking candidate pipeline metrics and reporting KPIs.',
+      'Cut screening time by 40% for a 500+ applicant pipeline by automating resume parsing and duplicate detection in Python.',
+      'Tracked 8 hiring-funnel metrics across 3 regional offices for global HR leadership by building dashboards and presenting the findings.',
+    ],
+  },
+  {
+    company: 'NYU College of Arts and Science',
+    role: 'Teaching Assistant, Causal Inference',
+    location: 'New York, NY',
+    period: 'Jan 2025 to May 2025',
+    bullets: [
+      'Taught 185 students in NYU\'s Causal Inference course by leading recitations, labs and workshops.',
+      'Assessed students on A/B testing and hypothesis testing by co-writing and grading exams.',
     ],
   },
 ];
@@ -120,7 +133,7 @@ export default function Experience() {
             <h3 className="font-display text-3xl md:text-4xl text-cream leading-tight">
               M.S. Computer Science
             </h3>
-            <div className="text-ember font-mono text-sm mt-2">NYU Tandon · 2025 to 2027</div>
+            <div className="text-ember font-mono text-sm mt-2">NYU Tandon · 2025 to 2027 · 3.83 GPA</div>
             <p className="text-cream/60 text-base mt-3 leading-relaxed">
               Design and Analysis of Algorithms · Principles of Database Systems · Software Engineering · Information Visualization
             </p>

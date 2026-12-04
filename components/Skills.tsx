@@ -34,7 +34,8 @@ const skills: Record<Category, { name: string; level: number }[]> = {
   ],
   'Cloud & Tools': [
     { name: 'Google Cloud Platform', level: 85 },
-    { name: 'AWS (Lightsail)', level: 78 },
+    { name: 'AWS (Lambda, ECS Fargate)', level: 78 },
+    { name: 'BigQuery', level: 88 },
     { name: 'Docker', level: 82 },
     { name: 'Git / GitHub', level: 95 },
     { name: 'Flask', level: 90 },

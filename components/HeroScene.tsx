@@ -1,7 +1,7 @@
 'use client';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Float, MeshDistortMaterial, Environment, Sparkles } from '@react-three/drei';
-import { useRef, Suspense } from 'react';
+import { useRef, Suspense, Component, type ReactNode } from 'react';
 import * as THREE from 'three';
 
 function MorphShape({ position, color, speed, scale = 1 }: { position: [number, number, number]; color: string; speed: number; scale?: number }) {
@@ -52,6 +52,19 @@ function TorusKnot() {
   );
 }
 
+// The night lighting map is downloaded from a CDN. If that download fails,
+// keep the scene running with the point lights alone instead of crashing the page.
+class SafeEnvironment extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  componentDidCatch() {}
+  render() {
+    return this.state.failed ? null : this.props.children;
+  }
+}
+
 export default function HeroScene() {
   return (
     <div className="absolute inset-0 -z-0">
@@ -74,7 +87,11 @@ export default function HeroScene() {
 
           <Sparkles count={80} scale={10} size={2} speed={0.4} color="#f4ede4" opacity={0.6} />
 
-          <Environment preset="night" />
+          <SafeEnvironment>
+            <Suspense fallback={null}>
+              <Environment preset="night" />
+            </Suspense>
+          </SafeEnvironment>
         </Suspense>
       </Canvas>
     </div>

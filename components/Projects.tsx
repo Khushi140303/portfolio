@@ -27,6 +27,8 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
     const x = e.clientX - rect.left - rect.width / 2;
     const y = e.clientY - rect.top - rect.height / 2;
     setTransform(`translate(${x * 0.04}px, ${y * 0.04}px)`);
+    ref.current.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+    ref.current.style.setProperty('--my', `${e.clientY - rect.top}px`);
   };
 
   const reset = () => setTransform('translate(0px, 0px)');
@@ -48,7 +50,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       onMouseLeave={reset}
       data-cursor="hover"
       className={`relative group border rounded-2xl p-6 md:p-8 bg-gradient-to-br from-white/[0.02] to-transparent transition-all duration-500 overflow-hidden ${
-        isMatch ? 'border-current' : isDimmed ? 'border-white/5' : `border-white/8 ${accent.border}`
+        isMatch ? 'border-current' : isDimmed ? 'border-white/5' : `border-white/10 ${accent.border}`
       } ${
         isLarge ? 'lg:col-span-2 lg:row-span-1' : ''
       }`}
@@ -58,6 +60,9 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         borderColor: isMatch ? accent.color : undefined,
       }}
     >
+      {/* Ink drop spreading from the cursor */}
+      <span className="ink-spread" style={{ background: accent.color }} />
+
       {/* Persistent match glow when filtered */}
       {isMatch && (
         <div

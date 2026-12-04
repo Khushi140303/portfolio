@@ -76,8 +76,8 @@ export default function Hero() {
               custom={5}
               className="text-cream/70 text-lg md:text-xl leading-relaxed"
             >
-              CS grad student at NYU Tandon building things across full-stack web,
-              machine learning, and quantitative finance. Currently engineering at{' '}
+              CS grad student at NYU Tandon building backend and data systems, with a soft spot
+              for machine learning and quant finance. Software engineer at{' '}
               <span className="text-cream link-underline">
                 <a href="https://goelite.com" target="_blank" rel="noreferrer">GoElite</a>
               </span>.

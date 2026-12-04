@@ -1,9 +1,9 @@
 'use client';
 
 const items = [
-  'Full-Stack', '◆', 'Machine Learning', '◆', 'Distributed Systems', '◆',
+  'Backend', '◆', 'Data Pipelines', '◆', 'Distributed Systems', '◆', 'AI Agents', '◆',
   'Quantitative Research', '◆', 'NYU Tandon', '◆', 'Python · Scala · TypeScript', '◆',
-  'React · Next.js · Flask', '◆', 'Spark · GCP · AWS', '◆',
+  'React · Next.js · Flask', '◆', 'BigQuery · GCP · AWS', '◆',
 ];
 
 export default function Marquee() {

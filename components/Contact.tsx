@@ -2,7 +2,7 @@
 import { motion } from 'framer-motion';
 
 const socials = [
-  { label: 'Email', value: 'ka2653@nyu.edu', href: 'mailto:ka2653@nyu.edu' },
+  { label: 'Email', value: 'khushiagarwal3902@gmail.com', href: 'mailto:khushiagarwal3902@gmail.com' },
   { label: 'Resume', value: 'Download PDF', href: '/Khushi_Agarwal_Resume.pdf' },
   { label: 'GitHub', value: '@Khushi140303', href: 'https://github.com/Khushi140303' },
   { label: 'LinkedIn', value: 'Connect', href: 'https://www.linkedin.com/in/khushi-agarwal-13650a224/' },
@@ -69,9 +69,9 @@ export default function Contact() {
           <div className="text-right">
             <div className="flex items-center gap-2 justify-end mb-1">
               <span className="w-2 h-2 rounded-full bg-moss animate-pulse" />
-              <span>In Pasadena · May to Aug 2026</span>
+              <span>New York · Open to new grad roles</span>
             </div>
-            <div className="text-cream/30">@ GoElite · PST</div>
+            <div className="text-cream/30">Starting May 2027 · EST</div>
           </div>
         </div>
       </div>
