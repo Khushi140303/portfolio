@@ -41,10 +41,10 @@ export const projects: Project[] = [
   },
   {
     num: '03',
-    title: 'OPT Job Board API',
-    tagline: 'The backend behind GoElite\'s iOS and Android app',
+    title: 'Job Board API',
+    tagline: 'The backend behind GoElite\'s iOS and Android apps',
     description:
-      'Delivered 5,000+ live job listings to GoElite\'s OPT app by building a Flask REST API on Cloud Run and Cloud SQL with 13 filters and full-text search, fed by a daily pipeline that vets 2,100+ postings a week.',
+      'Delivered 5,000+ live job listings to GoElite\'s iOS and Android apps by building a Flask REST API on Cloud Run and Cloud SQL with 13 filters and full-text search, fed by a daily pipeline that vets 2,100+ postings a week.',
     stack: ['Python', 'Flask', 'PostgreSQL', 'Cloud Run', 'Cloud Scheduler', 'GCP'],
     year: '2026',
     github: 'https://github.com/Khushi140303/goelite-job-scraper',

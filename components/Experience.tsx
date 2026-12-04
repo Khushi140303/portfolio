@@ -8,11 +8,12 @@ const experiences = [
     location: 'Pasadena, CA',
     period: 'Jan 2026 to Dec 2026',
     bullets: [
-      'Cut median first reply to new leads from about a day to 2 minutes across 142 leads by building a production WhatsApp agent on Claude and HubSpot that answers only from GoElite\'s school data.',
-      'Reduced dashboard build time per tab from about 20 hours to under 5, with 31 of 38 numbers matching a trusted figure first time, by building a production Claude agent that writes BigQuery SQL and checks each metric before publishing.',
-      'Delivered 5,000+ live job listings to GoElite\'s iOS and Android OPT app by building a Flask REST API on Cloud Run and Cloud SQL (PostgreSQL) with 13 filters and full-text search.',
-      'Replaced about 5 hours of weekly manual reporting by building 20+ scheduled Python pipelines that pull from 6 external APIs into a 30+ table BigQuery warehouse.',
-      'Recovered a 16% enrollment undercount and cut failed sync jobs by 90% by tracing duplicate records from partner universities\' batch syncs, then shipping a schema fix plus retry/backoff.',
+      'Delivered 5,000+ live job listings to GoElite\'s iOS and Android apps by building a Flask REST API on Cloud Run and Cloud SQL (PostgreSQL) with 13 filters and full-text search, fed by a daily pipeline that vets 2,100+ postings a week.',
+      'Launched the university listing and detail pages of GoElite\'s Day1CPT student site by building HubSpot CMS templates on 6 HubDB tables with filters, gated overlays and OAuth sign-in, with 2 engineers and the global tech team.',
+      'Automated GoElite\'s B2B creator-collaboration system in HubSpot by turning the team\'s needs into specs and building workflows that refresh Instagram, YouTube, TikTok and X follower counts daily.',
+      'Translated marketing and business development needs into 20+ dashboard tabs used by 25+ people by sitting with each team to write down their requirements and auditing 11 Looker Studio dashboards.',
+      'Recovered a 16% enrollment undercount and cut failed sync jobs by 90% by tracing duplicate partner-university records that broke batch syncs, then shipping a schema fix with retry/backoff.',
+      'Cut median first reply to new leads from about a day to 2 minutes across 142 leads by building a production WhatsApp agent on Claude and HubSpot that answers only from school data.',
     ],
   },
   {
@@ -34,6 +35,7 @@ const experiences = [
     bullets: [
       'Sped up product lookup from about 2 minutes to under 1 for 25+ staff and customers by gathering requirements on site, then building and deploying a Flask catalog web app with 4 REST APIs, role-based login, an admin panel and pytest tests.',
       'Onboarded 10+ staff to the system by training them on site after launch.',
+      'Hosted the system in-house for staff and customers by deploying and configuring the Flask app on Galaxy Infocom\'s own server.',
     ],
   },
   {
