@@ -2,6 +2,7 @@
 import dynamic from 'next/dynamic';
 import { motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
+import Avatar from './Avatar';
 
 const HeroScene = dynamic(() => import('./HeroScene'), { ssr: false });
 
@@ -53,6 +54,16 @@ export default function Hero() {
         <div>New York</div>
         <div>40.6943° N / 73.9249° W</div>
       </div>
+
+      {/* Khushi at her laptop, sitting on the horizon to the right */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.9, delay: 0.4 }}
+        className="absolute z-10 right-4 md:right-10 top-[18%] md:top-auto md:bottom-[30%] w-[38vw] max-w-[360px] min-w-[150px] pointer-events-none"
+      >
+        <Avatar />
+      </motion.div>
 
       <div className="relative z-10 w-full max-w-[1600px] mx-auto px-6 md:px-10">
         <motion.div
