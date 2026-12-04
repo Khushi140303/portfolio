@@ -53,8 +53,8 @@ export default function Contact() {
               <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-cream/40 mb-2">
                 {s.label}
               </div>
-              <div className="font-display text-2xl text-cream group-hover:text-ember transition-colors">
-                {s.value}
+              <div className="font-display text-xl lg:text-base xl:text-xl 2xl:text-2xl text-cream group-hover:text-ember transition-colors [overflow-wrap:anywhere]">
+                {s.value.includes('@') && !s.value.startsWith('@') ? (<>{s.value.split('@')[0]}<wbr />@{s.value.split('@')[1]}</>) : s.value}
               </div>
             </motion.a>
           ))}
