@@ -1,98 +1,132 @@
 'use client';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { Float, MeshDistortMaterial, Environment, Sparkles } from '@react-three/drei';
-import { useRef, Suspense, Component, type ReactNode } from 'react';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
+import { Sparkles } from '@react-three/drei';
+import { useMemo, useRef } from 'react';
 import * as THREE from 'three';
 
-function MorphShape({ position, color, speed, scale = 1 }: { position: [number, number, number]; color: string; speed: number; scale?: number }) {
-  const mesh = useRef<THREE.Mesh>(null);
+/*
+  Synthwave hero: a striped neon sun sinking behind wireframe mountains,
+  over a pink-and-blue grid floor that scrolls toward the viewer.
+  Everything is drawn with small shaders, so nothing is downloaded at runtime.
+*/
 
-  useFrame((state) => {
-    if (!mesh.current) return;
-    const t = state.clock.getElapsedTime();
-    mesh.current.rotation.x = t * speed * 0.4;
-    mesh.current.rotation.y = t * speed * 0.3;
-    // Subtle mouse parallax
-    const { mouse } = state;
-    mesh.current.position.x = position[0] + mouse.x * 0.4;
-    mesh.current.position.y = position[1] + mouse.y * 0.3;
-  });
+const PINK = new THREE.Color('#ff2bd6');
+const BLUE = new THREE.Color('#22d3ff');
 
+function Sun() {
+  const mat = useMemo(
+    () =>
+      new THREE.ShaderMaterial({
+        transparent: true,
+        uniforms: { uTime: { value: 0 }, uTop: { value: BLUE }, uBottom: { value: PINK } },
+        vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
+        fragmentShader: `
+          varying vec2 vUv; uniform float uTime; uniform vec3 uTop; uniform vec3 uBottom;
+          void main(){
+            vec2 p = vUv - 0.5; float d = length(p);
+            if (d > 0.5) discard;
+            vec3 col = mix(uBottom, uTop, smoothstep(0.0, 1.0, vUv.y));
+            // horizontal cut-out stripes on the lower half, widening toward the bottom
+            float y = vUv.y;
+            float f = fract(y * 12.0 - uTime * 0.3);
+            if (y < 0.5 && f < (0.5 - y) * 1.3) discard;
+            float rim = smoothstep(0.5, 0.42, d);
+            gl_FragColor = vec4(col * (1.1 + 0.4 * (1.0 - rim)), 1.0);
+          }`,
+      }),
+    []
+  );
+  useFrame(({ clock }) => (mat.uniforms.uTime.value = clock.getElapsedTime()));
   return (
-    <Float speed={1.5} rotationIntensity={0.8} floatIntensity={1.4}>
-      <mesh ref={mesh} position={position} scale={scale}>
-        <icosahedronGeometry args={[1, 4]} />
-        <MeshDistortMaterial
-          color={color}
-          speed={2.5}
-          distort={0.4}
-          roughness={0.2}
-          metalness={0.8}
-        />
+    <group position={[0, 1.1, -14]}>
+      <mesh material={mat}>
+        <planeGeometry args={[7.5, 7.5]} />
       </mesh>
-    </Float>
+      {/* soft glow behind the sun */}
+      <mesh position={[0, 0, -0.1]}>
+        <circleGeometry args={[5.2, 64]} />
+        <meshBasicMaterial color="#ff2bd6" transparent opacity={0.12} />
+      </mesh>
+    </group>
   );
 }
 
-function TorusKnot() {
-  const mesh = useRef<THREE.Mesh>(null);
-  useFrame((state) => {
-    if (!mesh.current) return;
-    const t = state.clock.getElapsedTime();
-    mesh.current.rotation.x = t * 0.18;
-    mesh.current.rotation.z = t * 0.12;
-  });
+function GridFloor() {
+  const mat = useMemo(
+    () =>
+      new THREE.ShaderMaterial({
+        transparent: true,
+        uniforms: { uTime: { value: 0 }, uPink: { value: PINK }, uBlue: { value: BLUE } },
+        vertexShader: `varying vec2 vUv; varying float vDepth; void main(){ vUv = uv; vec4 mv = modelViewMatrix * vec4(position,1.0); vDepth = -mv.z; gl_Position = projectionMatrix * mv; }`,
+        fragmentShader: `
+          varying vec2 vUv; varying float vDepth; uniform float uTime; uniform vec3 uPink; uniform vec3 uBlue;
+          float line(float v, float w){ float f = abs(fract(v) - 0.5); return smoothstep(w, 0.0, 0.5 - f); }
+          void main(){
+            vec2 g = vec2(vUv.x * 40.0, vUv.y * 40.0 + uTime * 1.6);
+            float l = max(line(g.x, 0.035), line(g.y, 0.035));
+            vec3 col = mix(uPink, uBlue, clamp(vDepth / 22.0, 0.0, 1.0));
+            float fade = 1.0 - smoothstep(6.0, 26.0, vDepth);
+            gl_FragColor = vec4(col, l * fade * 0.9);
+          }`,
+      }),
+    []
+  );
+  useFrame(({ clock }) => (mat.uniforms.uTime.value = clock.getElapsedTime()));
   return (
-    <Float speed={1} rotationIntensity={0.3} floatIntensity={0.8}>
-      <mesh ref={mesh} position={[3.2, -0.8, -2]} scale={0.6}>
-        <torusKnotGeometry args={[1, 0.3, 200, 32]} />
-        <meshStandardMaterial color="#ff5436" roughness={0.3} metalness={0.6} wireframe />
-      </mesh>
-    </Float>
+    <mesh material={mat} rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.6, -8]}>
+      <planeGeometry args={[60, 40]} />
+    </mesh>
   );
 }
 
-// The night lighting map is downloaded from a CDN. If that download fails,
-// keep the scene running with the point lights alone instead of crashing the page.
-class SafeEnvironment extends Component<{ children: ReactNode }, { failed: boolean }> {
-  state = { failed: false };
-  static getDerivedStateFromError() {
-    return { failed: true };
-  }
-  componentDidCatch() {}
-  render() {
-    return this.state.failed ? null : this.props.children;
-  }
+function Mountains() {
+  const geo = useMemo(() => {
+    const g = new THREE.PlaneGeometry(44, 8, 60, 10);
+    const pos = g.attributes.position as THREE.BufferAttribute;
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i);
+      const y = pos.getY(i);
+      const side = Math.min(1, Math.max(0, (Math.abs(x) - 4) / 10)); // flat in the middle, peaks at the sides
+      const n = Math.sin(x * 0.9) * 0.6 + Math.sin(x * 2.3 + 1.7) * 0.35 + Math.cos(x * 0.37) * 0.8;
+      const h = Math.max(0, (y + 4) / 8) * side * (2.2 + n);
+      pos.setZ(i, h);
+    }
+    g.computeVertexNormals();
+    return g;
+  }, []);
+  return (
+    <mesh geometry={geo} rotation={[-Math.PI / 2.35, 0, 0]} position={[0, -1.55, -12]}>
+      <meshBasicMaterial color="#22d3ff" wireframe transparent opacity={0.28} />
+    </mesh>
+  );
+}
+
+function Parallax() {
+  const { camera } = useThree();
+  useFrame((state) => {
+    camera.position.x += (state.mouse.x * 0.6 - camera.position.x) * 0.04;
+    camera.position.y += (0.3 + state.mouse.y * 0.25 - camera.position.y) * 0.04;
+    camera.lookAt(0, 0.4, -10);
+  });
+  return null;
 }
 
 export default function HeroScene() {
+  const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   return (
     <div className="absolute inset-0 -z-0">
       <Canvas
-        camera={{ position: [0, 0, 6], fov: 50 }}
+        camera={{ position: [0, 0.3, 6], fov: 55 }}
         dpr={[1, 2]}
         gl={{ antialias: true, alpha: true }}
+        frameloop={reduced ? 'demand' : 'always'}
       >
-        <Suspense fallback={null}>
-          <ambientLight intensity={0.4} />
-          <pointLight position={[10, 10, 10]} intensity={1.4} color="#ff5436" />
-          <pointLight position={[-10, -10, -5]} intensity={0.9} color="#5db3ff" />
-          <pointLight position={[0, 5, 5]} intensity={0.6} color="#b794f4" />
-
-          <MorphShape position={[-2.6, 0.4, 0]} color="#5db3ff" speed={0.6} scale={1.2} />
-          <MorphShape position={[2.4, 0.8, -1]} color="#b794f4" speed={0.8} scale={0.85} />
-          <MorphShape position={[0.2, -1.6, 1]} color="#7cc18d" speed={1} scale={0.55} />
-
-          <TorusKnot />
-
-          <Sparkles count={80} scale={10} size={2} speed={0.4} color="#f4ede4" opacity={0.6} />
-
-          <SafeEnvironment>
-            <Suspense fallback={null}>
-              <Environment preset="night" />
-            </Suspense>
-          </SafeEnvironment>
-        </Suspense>
+        <fog attach="fog" args={['#06060a', 10, 30]} />
+        <Sun />
+        <Mountains />
+        <GridFloor />
+        <Sparkles count={120} scale={[30, 8, 10]} position={[0, 4, -10]} size={2} speed={0.3} color="#eef0ff" opacity={0.7} />
+        <Parallax />
       </Canvas>
     </div>
   );

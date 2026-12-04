@@ -3,15 +3,15 @@
 @tailwind utilities;
 
 :root {
-  --bg: #0a0a0f;
-  --bg-2: #11121a;
-  --fg: #f4ede4;
+  --bg: #06060a;
+  --bg-2: #0d0d16;
+  --fg: #eef0ff;
   --muted: #8a8a96;
-  --ember: #ff5436;
-  --moss: #7cc18d;
-  --sky: #5db3ff;
-  --violet: #b794f4;
-  --border: rgba(244, 237, 228, 0.08);
+  --ember: #ff2bd6;
+  --moss: #7b8cff;
+  --sky: #22d3ff;
+  --violet: #b46bff;
+  --border: rgba(238, 240, 255, 0.08);
 }
 
 * {
@@ -42,11 +42,12 @@ body {
 /* Custom scrollbar */
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: rgba(244, 237, 228, 0.15); border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: rgba(244, 237, 228, 0.3); }
+::-webkit-scrollbar-thumb { background: rgba(238, 240, 255, 0.15); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(238, 240, 255, 0.3); }
 
 /* Grain overlay: film noise across the whole page */
 .grain::before {
+  display: none;
   content: '';
   position: fixed;
   inset: 0;
@@ -72,6 +73,7 @@ body {
   filter: url(#goo);
   mix-blend-mode: difference;
 }
+.goo-blob:nth-child(even) { background: var(--sky); }
 .goo-blob {
   position: absolute;
   top: 0;
@@ -100,12 +102,13 @@ body {
   height: 160px;
   margin: -80px 0 0 -80px;
   border-radius: 50%;
-  border: 1.5px solid rgba(255, 84, 54, 0.8);
+  border: 1.5px solid rgba(255, 43, 214, 0.8);
   transform: scale(0);
   opacity: 1;
   animation: ripple-ring 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
-.ripple-ring + .ripple-ring { border-color: rgba(244, 237, 228, 0.5); }
+.ripple-ring { box-shadow: 0 0 10px rgba(255, 43, 214, 0.6); }
+.ripple-ring + .ripple-ring { border-color: rgba(34, 211, 255, 0.85); box-shadow: 0 0 10px rgba(34, 211, 255, 0.6); }
 @keyframes ripple-ring {
   to { transform: scale(1); opacity: 0; }
 }
@@ -194,12 +197,100 @@ body {
     -45deg,
     transparent,
     transparent 8px,
-    rgba(244, 237, 228, 0.04) 8px,
-    rgba(244, 237, 228, 0.04) 9px
+    rgba(238, 240, 255, 0.04) 8px,
+    rgba(238, 240, 255, 0.04) 9px
   );
 }
 
 /* Glow text */
 .glow {
-  text-shadow: 0 0 24px rgba(255, 84, 54, 0.4);
+  text-shadow: 0 0 24px rgba(255, 43, 214, 0.4);
+}
+
+/* ---------- Neon layer (balanced: glow on headings, buttons and hovers) ---------- */
+.neon-pink {
+  color: #ffe6fa;
+  text-shadow: 0 0 4px #ff2bd6, 0 0 14px #ff2bd6, 0 0 34px rgba(255, 43, 214, 0.7);
+}
+.neon-blue {
+  color: #e2f9ff;
+  text-shadow: 0 0 4px #22d3ff, 0 0 14px #22d3ff, 0 0 34px rgba(34, 211, 255, 0.7);
+}
+
+/* A sign buzzing on once, then a rare flicker */
+.flicker-on { animation: flicker-on 1.6s linear both, flicker-idle 9s 3s linear infinite; }
+@keyframes flicker-on {
+  0% { opacity: 0; }
+  8% { opacity: 1; } 10% { opacity: 0.2; } 14% { opacity: 1; }
+  20% { opacity: 0.3; } 26% { opacity: 1; } 100% { opacity: 1; }
+}
+@keyframes flicker-idle {
+  0%, 96%, 100% { opacity: 1; } 97% { opacity: 0.55; } 98% { opacity: 1; } 99% { opacity: 0.7; }
+}
+
+/* Pink/blue split glitch on hover */
+.glitch { position: relative; display: inline-block; }
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  text-shadow: none;
+}
+.glitch::before { color: #ff2bd6; }
+.glitch::after { color: #22d3ff; }
+.glitch:hover::before { opacity: 0.8; animation: glitch-a 0.35s steps(2) infinite; }
+.glitch:hover::after { opacity: 0.8; animation: glitch-b 0.35s steps(2) infinite; }
+@keyframes glitch-a {
+  0% { transform: translate(-3px, 1px); clip-path: inset(10% 0 55% 0); }
+  50% { transform: translate(3px, -1px); clip-path: inset(60% 0 8% 0); }
+  100% { transform: translate(-2px, 0); clip-path: inset(30% 0 40% 0); }
+}
+@keyframes glitch-b {
+  0% { transform: translate(3px, -1px); clip-path: inset(55% 0 12% 0); }
+  50% { transform: translate(-3px, 1px); clip-path: inset(5% 0 70% 0); }
+  100% { transform: translate(2px, 0); clip-path: inset(40% 0 30% 0); }
+}
+
+/* Terminal caret */
+.caret { color: #ff2bd6; animation: caret 1s steps(1) infinite; margin-left: 2px; }
+@keyframes caret { 50% { opacity: 0; } }
+
+/* CRT scanlines over the hero */
+.scanlines {
+  background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 3px);
+  mix-blend-mode: overlay;
+}
+
+/* Faint cyber grid behind sections */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(34, 211, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 211, 255, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Glowing buttons */
+.btn-neon-pink {
+  background: #ff2bd6;
+  color: #06060a;
+  box-shadow: 0 0 18px rgba(255, 43, 214, 0.55);
+  transition: box-shadow 0.3s, transform 0.3s;
+}
+.btn-neon-pink:hover { box-shadow: 0 0 32px rgba(255, 43, 214, 0.9); transform: translateY(-2px); }
+.btn-neon-blue {
+  border: 1px solid #22d3ff;
+  color: #22d3ff;
+  box-shadow: inset 0 0 12px rgba(34, 211, 255, 0.15), 0 0 12px rgba(34, 211, 255, 0.25);
+  transition: box-shadow 0.3s, transform 0.3s;
+}
+.btn-neon-blue:hover { box-shadow: inset 0 0 16px rgba(34, 211, 255, 0.3), 0 0 26px rgba(34, 211, 255, 0.7); transform: translateY(-2px); }
+
+/* Section heading accents glow softly */
+h2 .text-ember { text-shadow: 0 0 10px rgba(255, 43, 214, 0.8), 0 0 24px rgba(255, 43, 214, 0.45); }
+
+@media (prefers-reduced-motion: reduce) {
+  .flicker-on, .caret, .glitch:hover::before, .glitch:hover::after { animation: none !important; }
 }

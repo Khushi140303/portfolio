@@ -10,10 +10,10 @@ import { useEffect, useRef, useState } from 'react';
 type Stat = { value: number; prefix?: string; suffix: string; label: string; fill: number; color: string };
 
 const stats: Stat[] = [
-  { value: 5000, suffix: '+', label: 'live job listings served by my API', fill: 0.82, color: '#5db3ff' },
-  { value: 2, suffix: ' min', label: 'median first reply, down from about a day', fill: 0.64, color: '#ff5436' },
-  { value: 90, suffix: '%', label: 'fewer failed data syncs after my fix', fill: 0.9, color: '#7cc18d' },
-  { value: 85, suffix: '%', label: 'GraphRAG accuracy vs. 35% without retrieval', fill: 0.85, color: '#b794f4' },
+  { value: 5000, suffix: '+', label: 'live job listings served by my API', fill: 0.82, color: '#22d3ff' },
+  { value: 2, suffix: ' min', label: 'median first reply, down from about a day', fill: 0.64, color: '#ff2bd6' },
+  { value: 90, suffix: '%', label: 'fewer failed data syncs after my fix', fill: 0.9, color: '#7b8cff' },
+  { value: 85, suffix: '%', label: 'GraphRAG accuracy vs. 35% without retrieval', fill: 0.85, color: '#b46bff' },
 ];
 
 function Counter({ to, play }: { to: number; play: boolean }) {
@@ -69,7 +69,7 @@ export default function Stats() {
             className="relative overflow-hidden rounded-2xl border border-white/10 p-6 md:p-8 min-h-[220px] flex flex-col justify-between bg-white/[0.01]"
           >
             <Wave color={s.color} level={s.fill} play={inView} />
-            <div className="relative font-display text-6xl md:text-7xl text-cream leading-none" style={{ color: s.color }}>
+            <div className="relative font-display text-6xl md:text-7xl text-cream leading-none" style={{ color: s.color, textShadow: `0 0 16px ${s.color}88` }}>
               <Counter to={s.value} play={inView} />
               <span className="text-4xl md:text-5xl">{s.suffix}</span>
             </div>

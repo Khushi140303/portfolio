@@ -76,14 +76,14 @@ export default function DropletIntro() {
                 <motion.circle cx="0" cy="0" initial={{ r: 0 }} animate={hole} fill="black" />
               </mask>
               <radialGradient id="drop-shine" cx="35%" cy="30%" r="70%">
-                <stop offset="0%" stopColor="#ffb3a3" />
-                <stop offset="45%" stopColor="#ff5436" />
-                <stop offset="100%" stopColor="#c2321b" />
+                <stop offset="0%" stopColor="#ff9bee" />
+                <stop offset="45%" stopColor="#ff2bd6" />
+                <stop offset="100%" stopColor="#a3008a" />
               </radialGradient>
             </defs>
 
             {/* The ink surface, with a growing hole once the drop lands */}
-            <rect x="-2000" y="-2000" width="4000" height="4000" fill="#0a0a0f" mask="url(#intro-hole)" />
+            <rect x="-2000" y="-2000" width="4000" height="4000" fill="#06060a" mask="url(#intro-hole)" />
 
             {/* Falling drop */}
             {phase === 'fall' && (
@@ -105,7 +105,7 @@ export default function DropletIntro() {
                     cx="0"
                     cy="0"
                     fill="none"
-                    stroke={i === 1 ? '#f4ede4' : '#ff5436'}
+                    stroke={i === 1 ? '#22d3ff' : '#ff2bd6'}
                     strokeWidth={3 - i * 0.6}
                     initial={{ rx: 4, ry: 1.5, opacity: 0.9 }}
                     animate={{ rx: 520, ry: 170, opacity: 0 }}
@@ -116,7 +116,7 @@ export default function DropletIntro() {
                   <motion.circle
                     key={i}
                     r={p.r}
-                    fill="#ff5436"
+                    fill="#ff2bd6"
                     initial={{ cx: 0, cy: 0, opacity: 1 }}
                     animate={{ cx: [0, p.dx * 0.6, p.dx], cy: [0, p.dy, p.dy * 0.2 + 60], opacity: [1, 1, 0] }}
                     transition={{ duration: 0.85, ease: 'easeOut' }}
@@ -125,7 +125,7 @@ export default function DropletIntro() {
                 <motion.circle
                   cx="0"
                   cy="0"
-                  fill="#ff5436"
+                  fill="#ff2bd6"
                   initial={{ r: 26 }}
                   animate={{ r: 0 }}
                   transition={{ duration: 0.35, ease: 'easeIn' }}

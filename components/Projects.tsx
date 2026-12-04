@@ -5,10 +5,10 @@ import { projects, type Project } from '@/lib/projects';
 import { useSkillFilter, projectMatchesSkill } from '@/lib/skillFilter';
 
 const accentMap = {
-  ember: { color: '#ff5436', text: 'text-ember', border: 'hover:border-ember/60', bg: 'bg-ember/5' },
-  sky: { color: '#5db3ff', text: 'text-sky', border: 'hover:border-sky/60', bg: 'bg-sky/5' },
-  moss: { color: '#7cc18d', text: 'text-moss', border: 'hover:border-moss/60', bg: 'bg-moss/5' },
-  violet: { color: '#b794f4', text: 'text-violet', border: 'hover:border-violet/60', bg: 'bg-violet/5' },
+  ember: { color: '#ff2bd6', text: 'text-ember', border: 'hover:border-ember/60', bg: 'bg-ember/5' },
+  sky: { color: '#22d3ff', text: 'text-sky', border: 'hover:border-sky/60', bg: 'bg-sky/5' },
+  moss: { color: '#7b8cff', text: 'text-moss', border: 'hover:border-moss/60', bg: 'bg-moss/5' },
+  violet: { color: '#b46bff', text: 'text-violet', border: 'hover:border-violet/60', bg: 'bg-violet/5' },
 };
 
 function ProjectCard({ project, index }: { project: Project; index: number }) {
@@ -82,7 +82,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       {/* Number + category */}
       <div className="flex items-start justify-between mb-6 relative" style={{ transform }}>
         <div className={`font-mono text-xs uppercase tracking-[0.25em] ${accent.text}`}>
-          {project.num} / {project.category}
+          [{project.num}] {project.category}
         </div>
         <div className="font-mono text-xs text-cream/40">{project.year}</div>
       </div>
@@ -110,7 +110,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
               className="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 border rounded-full transition-all duration-300"
               style={{
                 borderColor: pillMatches ? accent.color : 'rgba(255,255,255,0.1)',
-                color: pillMatches ? accent.color : 'rgba(244,237,228,0.6)',
+                color: pillMatches ? accent.color : 'rgba(238, 240, 255,0.6)',
                 background: pillMatches ? `${accent.color}15` : 'transparent',
               }}
             >
@@ -157,7 +157,7 @@ export default function Projects() {
     : 0;
 
   return (
-    <section id="work" className="relative py-32 md:py-44 px-6 md:px-10">
+    <section id="work" className="relative py-32 md:py-44 px-6 md:px-10 grid-bg">
       <div className="max-w-[1600px] mx-auto">
         {/* Section header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">

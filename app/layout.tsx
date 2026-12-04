@@ -1,15 +1,21 @@
 import type { Metadata } from 'next';
-import { Instrument_Serif, Manrope, JetBrains_Mono } from 'next/font/google';
+import { Space_Grotesk, Manrope, JetBrains_Mono, Audiowide } from 'next/font/google';
 import './globals.css';
 import CustomCursor from '@/components/CustomCursor';
 import ClickRipple from '@/components/ClickRipple';
 import DropletIntro from '@/components/DropletIntro';
 
-const display = Instrument_Serif({
+const display = Space_Grotesk({
+  subsets: ['latin'],
+  weight: ['400', '500', '700'],
+  variable: '--font-display',
+  display: 'swap',
+});
+
+const neon = Audiowide({
   subsets: ['latin'],
   weight: '400',
-  style: ['normal', 'italic'],
-  variable: '--font-display',
+  variable: '--font-neon',
   display: 'swap',
 });
 
@@ -38,7 +44,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
+    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable} ${neon.variable}`}>
       <body className="grain">
         <DropletIntro />
         <CustomCursor />

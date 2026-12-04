@@ -68,7 +68,7 @@ export default function Skills() {
   };
 
   return (
-    <section id="skills" className="relative py-32 md:py-44 px-6 md:px-10 pinstripe">
+    <section id="skills" className="relative py-32 md:py-44 px-6 md:px-10 grid-bg">
       <div className="max-w-[1600px] mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-4">
