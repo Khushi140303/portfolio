@@ -9,7 +9,7 @@ const experiences = [
     period: 'Jan 2026 to Dec 2026',
     bullets: [
       'Delivered 5,000+ live job listings to GoElite\'s iOS and Android apps by building a Flask REST API on Cloud Run and Cloud SQL (PostgreSQL) with 13 filters and full-text search, fed by a daily pipeline that vets 2,100+ postings a week.',
-      'Launched the university listing and detail pages of GoElite\'s Day1CPT student site by building HubSpot CMS templates on 6 HubDB tables with filters, gated overlays and OAuth sign-in, with 2 engineers and the global tech team.',
+      'Launched the university listing and detail pages of GoElite\'s student-facing website by building HubSpot CMS templates on 6 HubDB tables with filters, gated overlays and OAuth sign-in, with 2 engineers and the global tech team.',
       'Automated GoElite\'s B2B creator-collaboration system in HubSpot by turning the team\'s needs into specs and building workflows that refresh Instagram, YouTube, TikTok and X follower counts daily.',
       'Translated marketing and business development needs into 20+ dashboard tabs used by 25+ people by sitting with each team to write down their requirements and auditing 11 Looker Studio dashboards.',
       'Recovered a 16% enrollment undercount and cut failed sync jobs by 90% by tracing duplicate partner-university records that broke batch syncs, then shipping a schema fix with retry/backoff.',
