@@ -8,12 +8,11 @@ const experiences = [
     location: 'Pasadena, CA',
     period: 'Jan 2026 to Dec 2026',
     bullets: [
-      'Delivered 5,000+ live job listings to GoElite\'s iOS and Android apps by building a Flask REST API on Cloud Run and Cloud SQL (PostgreSQL) with 13 filters and full-text search, fed by a daily pipeline that vets 2,100+ postings a week.',
-      'Launched the university listing and detail pages of GoElite\'s student-facing website by building HubSpot CMS templates on 6 HubDB tables with filters, gated overlays and OAuth sign-in, with 2 engineers and the global tech team.',
-      'Automated GoElite\'s B2B creator-collaboration system in HubSpot by turning the team\'s needs into specs and building workflows that refresh Instagram, YouTube, TikTok and X follower counts daily.',
-      'Translated marketing and business development needs into 20+ dashboard tabs used by 25+ people by sitting with each team to write down their requirements and auditing 11 Looker Studio dashboards.',
-      'Recovered a 16% enrollment undercount and cut failed sync jobs by 90% by tracing duplicate partner-university records that broke batch syncs, then shipping a schema fix with retry/backoff.',
-      'Cut median first reply to new leads from about a day to 2 minutes across 142 leads by building a production WhatsApp agent on Claude and HubSpot that answers only from school data.',
+      'Delivered 5,000+ live job listings to GoElite\'s iOS and Android apps by building a Flask REST API with full-text search.',
+      'Cut first reply to new leads from 1 day to 2 minutes by shipping a production WhatsApp agent on Claude and HubSpot.',
+      'Reduced dashboard build time from 20 hours to under 5 with a Claude agent that checks every metric before publishing.',
+      'Recovered a 16% enrollment undercount and cut failed syncs 90% by tracing duplicate records and adding retry/backoff.',
+      'Translated marketing and business development needs into 20+ dashboard tabs for 25+ users by writing specs and working with global tech team members.',
     ],
   },
   {
@@ -22,30 +21,29 @@ const experiences = [
     location: 'Brooklyn, NY',
     period: 'Sep 2025 to Present',
     bullets: [
-      'Tracked attendance and project milestones for 500+ graduate students over 3 semesters by running each cohort from setup to final presentations.',
-      'Trimmed admin work by 40% by building Python and Google Sheets automations and dashboards.',
-      'Secured 54 industry judges from 110+ alumni contacted by running direct outreach for midpoint and final presentations.',
-    ],
-  },
-  {
-    company: 'Galaxy Infocom Pvt. Ltd.',
-    role: 'Full-Stack Developer (Winter Internship)',
-    location: 'Jamshedpur, India',
-    period: 'Dec 2025 to Jan 2026',
-    bullets: [
-      'Sped up product lookup from about 2 minutes to under 1 for 25+ staff and customers across 4,700+ device models by gathering requirements on site, then building and deploying a Flask catalog web app with 4 REST APIs, role-based login, an admin panel and pytest tests.',
-      'Onboarded 10+ staff to the system by training them on site after launch.',
-      'Hosted the system in-house for staff and customers by deploying and configuring the Flask app on Galaxy Infocom\'s own server.',
+      'Coached 30+ students on algorithms and secured 54 industry judges from 110+ alumni through 1:1 sessions and outreach.',
+      'Trimmed admin work 40% for bootcamps serving 500+ students by automating attendance and milestones in Python.',
     ],
   },
   {
     company: 'Mitsui & Co. India Pvt. Ltd.',
-    role: 'Human Resources Data Intern',
+    role: 'SDE Intern',
     location: 'New Delhi, India',
-    period: 'May 2025 to Sep 2025',
+    period: 'Dec 2025 to Jan 2026',
     bullets: [
-      'Cut screening time by 40% for a 500+ applicant pipeline by automating resume parsing and duplicate detection in Python.',
-      'Tracked 8 hiring-funnel metrics across 3 regional offices for global HR leadership by building dashboards and presenting the findings.',
+      'Lowered screening time 40% for a 500+ applicant pipeline by automating resume parsing and duplicate detection in Python.',
+      'Fixed record errors in SAP SuccessFactors HR data by building a Python and SQL cleanup pipeline.',
+      'Tracked 8 hiring-funnel metrics across 3 regional offices for global HR leadership by building Python (Plotly) dashboards.',
+    ],
+  },
+  {
+    company: 'Galaxy Infocom Pvt. Ltd.',
+    role: 'Full-Stack Developer',
+    location: 'Jamshedpur, India',
+    period: 'May 2025 to Aug 2025',
+    bullets: [
+      'Sped up product lookup from 2 min to under 1 for 25+ users across 4,700+ device models by building a Flask catalog app.',
+      'Onboarded 10+ staff to the system by gathering their requirements on site and training them after launch.',
     ],
   },
   {
@@ -54,8 +52,8 @@ const experiences = [
     location: 'New York, NY',
     period: 'Jan 2025 to May 2025',
     bullets: [
-      'Taught 185 students in NYU\'s Causal Inference course by leading recitations, labs and workshops.',
-      'Assessed students on A/B testing and hypothesis testing by co-writing and grading exams.',
+      'Taught 185 students causal inference by leading recitations, labs and concept workshops.',
+      'Assessed students on A/B testing and randomized experiments by co-writing and grading exams.',
     ],
   },
 ];
