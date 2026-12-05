@@ -5,8 +5,8 @@ const experiences = [
   {
     company: 'GoElite, Inc.',
     role: 'Software Engineering Intern',
-    location: 'Pasadena, CA',
-    period: 'Jan 2026 to Dec 2026',
+    location: 'Pasadena, CA (Hybrid)',
+    period: 'Jan 2026 to Present',
     bullets: [
       'Delivered 5,000+ live job listings to GoElite\'s iOS and Android apps by building a Flask REST API with full-text search.',
       'Cut first reply to new leads from 1 day to 2 minutes by shipping a production WhatsApp agent on Claude and HubSpot.',
