@@ -31,12 +31,12 @@ const experiences = [
     location: 'Jamshedpur, India',
     period: 'Dec 2025 to Jan 2026',
     bullets: [
-      'Sped up product lookup from 2 min to under 1 for 25+ users across 4,700+ device models by building a Flask catalog app.',
-      'Onboarded 10+ staff to the system by gathering their requirements on site and training them after launch.',
+      'Replaced manual stock lookups with a searchable Flask catalog of 4,700+ device models, cutting each search from 2 minutes to under 1.',
+      'Let staff update stock without a developer by adding role-based logins and an admin panel, then training 10+ staff on it.',
     ],
   },
   {
-    company: 'Mitsui & Co. India Pvt. Ltd.',
+    company: 'Mitsui & Co.',
     role: 'SDE Intern',
     location: 'New Delhi, India',
     period: 'May 2025 to Aug 2025',
