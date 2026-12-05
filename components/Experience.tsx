@@ -31,9 +31,9 @@ const experiences = [
     location: 'New Delhi, India',
     period: 'Dec 2025 to Jan 2026',
     bullets: [
-      'Lowered screening time 40% for a 500+ applicant pipeline by automating resume parsing and duplicate detection in Python.',
-      'Fixed record errors in SAP SuccessFactors HR data by building a Python and SQL cleanup pipeline.',
-      'Tracked 8 hiring-funnel metrics across 3 regional offices for global HR leadership by building Python (Plotly) dashboards.',
+      'Shortened shipment follow-up from 2 days to under 4 hours by replacing 10+ Excel files with a Flask app on SAP data.',
+      'Generated 1,500+ trade documents a month with Python templates and SQL lookups, cutting entry errors about 80%.',
+      'Gave 30+ managers in 5 business units same-day order and receivables status via REST APIs and Power BI.',
     ],
   },
   {
