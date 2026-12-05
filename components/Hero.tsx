@@ -3,6 +3,7 @@ import dynamic from 'next/dynamic';
 import { motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
 import Avatar from './Avatar';
+import StaticSynthwave from './StaticSynthwave';
 
 const HeroScene = dynamic(() => import('./HeroScene'), { ssr: false });
 
@@ -38,9 +39,14 @@ function Typed({ text, delay = 0 }: { text: string; delay?: number }) {
 }
 
 export default function Hero() {
+  // Phones and touch devices get the CSS version of the scene instead of WebGL
+  const [light, setLight] = useState(true);
+  useEffect(() => {
+    setLight(window.matchMedia('(max-width: 767px), (pointer: coarse)').matches);
+  }, []);
   return (
     <section id="top" className="relative min-h-screen flex items-end overflow-hidden pb-16 md:pb-20">
-      <HeroScene />
+      {light ? <StaticSynthwave /> : <HeroScene />}
 
       {/* Fade the scene into the page */}
       <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-b from-transparent to-ink pointer-events-none" />

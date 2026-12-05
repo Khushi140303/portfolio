@@ -84,7 +84,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         <div className={`font-mono text-xs uppercase tracking-[0.25em] ${accent.text}`}>
           [{project.num}] {project.category}
         </div>
-        <div className="font-mono text-xs text-cream/40">{project.year}</div>
+        <div className="font-mono text-xs text-cream/60">{project.year}</div>
       </div>
 
       {/* Title */}
@@ -120,6 +120,23 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         })}
       </div>
 
+      {/* How it works */}
+      {project.how && (
+        <details className="group/how mb-14">
+          <summary className={`list-none cursor-pointer font-mono text-[11px] uppercase tracking-[0.2em] ${accent.text} inline-flex items-center gap-2`}>
+            <span className="transition-transform group-open/how:rotate-90">▸</span> How it works
+          </summary>
+          <ul className="mt-4 space-y-2 text-cream/75 text-sm leading-relaxed max-w-prose">
+            {project.how.map((h) => (
+              <li key={h} className="flex gap-3">
+                <span className={accent.text} aria-hidden="true">›</span>
+                <span>{h}</span>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+
       {/* Links */}
       <div className="flex gap-4 font-mono text-xs uppercase tracking-[0.18em] absolute bottom-6 md:bottom-8 left-6 md:left-8">
         {project.github && (
@@ -143,7 +160,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           </a>
         )}
         {!project.github && !project.live && (
-          <span className="text-cream/40">Private. Ask me about it</span>
+          <span className="text-cream/60">Private. Ask me about it</span>
         )}
       </div>
     </motion.div>

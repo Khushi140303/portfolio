@@ -27,9 +27,9 @@ export default function DropletIntro() {
 
     const t1 = setTimeout(() => {
       setPhase('reveal');
-      hole.start({ r: 1700, transition: { duration: 1.2, ease: [0.65, 0, 0.35, 1] } });
-    }, 2600);
-    const t2 = setTimeout(finish, 3900);
+      hole.start({ r: 1700, transition: { duration: 1.0, ease: [0.65, 0, 0.35, 1] } });
+    }, 1500);
+    const t2 = setTimeout(finish, 2600);
 
     const skip = () => finish();
     window.addEventListener('pointerdown', skip, { once: true });
@@ -88,7 +88,7 @@ export default function DropletIntro() {
             initial={{ opacity: 0 }}
             animate={{ opacity: phase === 'reveal' ? 0 : 1 }}
             transition={{ duration: 0.5, delay: 0.3 }}
-            className="absolute bottom-10 left-1/2 -translate-x-1/2 font-mono text-[10px] uppercase tracking-[0.35em] text-cream/40"
+            className="absolute bottom-10 left-1/2 -translate-x-1/2 font-mono text-[10px] uppercase tracking-[0.35em] text-cream/60"
           >
             Khushi Agarwal · click to skip
           </motion.div>

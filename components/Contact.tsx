@@ -50,7 +50,7 @@ export default function Contact() {
               data-cursor="hover"
               className="group block p-6 border border-white/10 rounded-2xl hover:border-ember/60 transition-all lift bg-white/[0.01] hover:bg-white/[0.03]"
             >
-              <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-cream/40 mb-2">
+              <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-cream/60 mb-2">
                 {s.label}
               </div>
               <div className="font-display text-xl lg:text-base xl:text-xl 2xl:text-2xl text-cream group-hover:text-ember transition-colors [overflow-wrap:anywhere]">
@@ -61,17 +61,17 @@ export default function Contact() {
         </div>
 
         {/* Foot block */}
-        <div className="mt-32 pt-10 border-t border-white/5 flex flex-col md:flex-row justify-between items-start md:items-end gap-6 font-mono text-xs text-cream/40 uppercase tracking-[0.2em]">
+        <div className="mt-32 pt-10 border-t border-white/5 flex flex-col md:flex-row justify-between items-start md:items-end gap-6 font-mono text-xs text-cream/60 uppercase tracking-[0.2em]">
           <div>
             <div>Khushi Agarwal</div>
-            <div className="mt-1 text-cream/30">© 2026 · Made with React + Three.js</div>
+            <div className="mt-1 text-cream/50">© 2026 · Made with React + Three.js</div>
           </div>
           <div className="text-right">
             <div className="flex items-center gap-2 justify-end mb-1">
               <span className="w-2 h-2 rounded-full bg-moss animate-pulse" />
               <span>New York · Open to new grad roles</span>
             </div>
-            <div className="text-cream/30">Starting May 2027 · EST</div>
+            <div className="text-cream/50">Starting May 2027 · EST</div>
           </div>
         </div>
       </div>

@@ -13,7 +13,7 @@ const SOFT = '#ffe6fa';
 const CODE = ['</>', '{ }', 'SELECT *', 'GET /jobs', '=>', 'def()', '200 OK', '[ ]'];
 
 export default function Avatar({ draw = false, className = '' }: { draw?: boolean; className?: string }) {
-  const s = (delay: number) => (draw ? { animationDelay: `${delay}s` } : undefined);
+  const s = (delay: number) => (draw ? { animationDelay: `${delay * 0.55}s` } : undefined);
   const stroke = draw ? 'av-draw' : '';
   return (
     <svg viewBox="0 0 400 360" className={`avatar ${className}`} role="img" aria-label="Illustration of Khushi typing on a laptop">
@@ -108,7 +108,7 @@ export default function Avatar({ draw = false, className = '' }: { draw?: boolea
             y={200}
             fill={i % 2 ? BLUE : PINK}
             className="av-code"
-            style={{ animationDelay: `${(draw ? 1.2 : 0) + i * 0.45}s` }}
+            style={{ animationDelay: `${(draw ? 0.6 : 0) + i * 0.45}s` }}
           >
             {c}
           </text>

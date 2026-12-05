@@ -9,6 +9,7 @@ export type Project = {
   live?: string;
   accent: 'ember' | 'sky' | 'moss' | 'violet';
   featured?: boolean;
+  how?: string[];
   category: 'Full-Stack' | 'ML/Data' | 'Systems' | 'Research';
 };
 
@@ -22,6 +23,12 @@ export const projects: Project[] = [
     stack: ['Python', 'Django', 'React', 'TypeScript', 'Neo4j', 'Qdrant', 'Azure OpenAI'],
     year: '2026',
     github: 'https://github.com/Khushi140303/findash-showcase',
+    how: [
+      'Qdrant finds filing passages that match the question; a Neo4j graph links companies to their filings so two-filing questions can be answered; MongoDB holds each filing\'s company, date and type.',
+      'A chat router sends filing questions to GraphRAG and everything else to a general chatbot. If no filing matches, it says so instead of guessing.',
+      'GraphRAG sits behind a feature flag (FILING_GRAPH_ENABLED), so it can be turned off with one setting.',
+      'Measured on 40 analyst questions graded by 2 people (95% agreement): 85% correct with the right filing cited, vs. 35% for GPT-4o-mini alone.',
+    ],
     accent: 'violet',
     featured: true,
     category: 'Full-Stack',
@@ -35,6 +42,12 @@ export const projects: Project[] = [
     stack: ['Python', 'AWS Lambda', 'ECS Fargate', 'DynamoDB', 'Step Functions', 'SQLite'],
     year: '2026',
     github: 'https://github.com/boubinmj/multitenant-datastore',
+    how: [
+      'Every tenant gets its own SQLite database, so one customer\'s data and load never touch another\'s.',
+      'Built on AWS Lambda, ECS Fargate, DynamoDB, S3 and Step Functions. A new tenant database is ready in under 3 seconds.',
+      'Load-tested at 1,000 tenants with requests routed to the right database at under 60 ms p95.',
+      'Schema changes roll out canary-first: in testing, a failing migration stopped after 5 tenants instead of reaching all 1,000.',
+    ],
     accent: 'moss',
     featured: true,
     category: 'Systems',
@@ -48,6 +61,12 @@ export const projects: Project[] = [
     stack: ['Python', 'Flask', 'PostgreSQL', 'Cloud Run', 'Cloud Scheduler', 'GCP'],
     year: '2026',
     github: 'https://github.com/Khushi140303/goelite-job-scraper',
+    how: [
+      'Cloud Scheduler starts a Cloud Run Job once a day that runs 87 search queries and vets about 2,100 postings a week.',
+      'Postings pass a 30+ employer blocklist and 4 filters: duplicates, stale posts, low quality and a per-company cap.',
+      'A Flask REST API on Cloud Run serves the apps, with API-key auth, 13 filters and full-text search over Cloud SQL (PostgreSQL).',
+      'It started on SQLite, but Cloud Run wipes local files on every deploy, so the data moved to Cloud SQL.',
+    ],
     accent: 'sky',
     featured: true,
     category: 'Systems',

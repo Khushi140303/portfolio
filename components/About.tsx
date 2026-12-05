@@ -53,7 +53,7 @@ export default function About() {
                 transition={{ duration: 0.6, delay: 0.1 }}
                 viewport={{ once: true }}
               >
-                <div className="font-mono text-xs uppercase tracking-[0.2em] text-cream/40 mb-3">
+                <div className="font-mono text-xs uppercase tracking-[0.2em] text-cream/60 mb-3">
                   Currently
                 </div>
                 <p className="text-cream/80 text-base md:text-lg leading-relaxed">
@@ -70,7 +70,7 @@ export default function About() {
                 transition={{ duration: 0.6, delay: 0.2 }}
                 viewport={{ once: true }}
               >
-                <div className="font-mono text-xs uppercase tracking-[0.2em] text-cream/40 mb-3">
+                <div className="font-mono text-xs uppercase tracking-[0.2em] text-cream/60 mb-3">
                   Researching
                 </div>
                 <p className="text-cream/80 text-base md:text-lg leading-relaxed">
@@ -86,7 +86,7 @@ export default function About() {
                 transition={{ duration: 0.6, delay: 0.3 }}
                 viewport={{ once: true }}
               >
-                <div className="font-mono text-xs uppercase tracking-[0.2em] text-cream/40 mb-3">
+                <div className="font-mono text-xs uppercase tracking-[0.2em] text-cream/60 mb-3">
                   Previously
                 </div>
                 <p className="text-cream/80 text-base md:text-lg leading-relaxed">
@@ -102,7 +102,7 @@ export default function About() {
                 transition={{ duration: 0.6, delay: 0.4 }}
                 viewport={{ once: true }}
               >
-                <div className="font-mono text-xs uppercase tracking-[0.2em] text-cream/40 mb-3">
+                <div className="font-mono text-xs uppercase tracking-[0.2em] text-cream/60 mb-3">
                   Off-screen
                 </div>
                 <p className="text-cream/80 text-base md:text-lg leading-relaxed">

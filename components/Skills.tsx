@@ -99,7 +99,7 @@ export default function Skills() {
                 >
                   <span
                     className={`font-display text-2xl md:text-3xl transition-colors ${
-                      active === cat ? 'text-cream italic' : 'text-cream/40'
+                      active === cat ? 'text-cream italic' : 'text-cream/60'
                     }`}
                   >
                     {cat}
@@ -145,10 +145,10 @@ export default function Skills() {
                         {s.name}
                       </span>
                       <div className="flex items-center gap-3">
-                        <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-cream/30 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-cream/50 opacity-0 group-hover:opacity-100 transition-opacity">
                           See projects →
                         </span>
-                        <span className="font-mono text-xs text-cream/40">{s.level}</span>
+                        <span className="font-mono text-xs text-cream/60">{s.level}</span>
                       </div>
                     </div>
                     <div className="h-px bg-white/10 relative overflow-hidden">

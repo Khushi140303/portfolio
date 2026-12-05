@@ -94,7 +94,7 @@ export default function Experience() {
               <div className="absolute left-3 md:left-1/2 top-2 w-3 h-3 -translate-x-1/2 rounded-full bg-ember ring-8 ring-ink" />
 
               <div className={i % 2 === 0 ? 'md:text-right md:pr-12' : 'md:pl-12'}>
-                <div className="font-mono text-xs uppercase tracking-[0.2em] text-cream/40 mb-2">
+                <div className="font-mono text-xs uppercase tracking-[0.2em] text-cream/60 mb-2">
                   {exp.period}
                 </div>
                 <h3 className="font-display text-3xl md:text-4xl text-cream leading-tight">
@@ -103,7 +103,7 @@ export default function Experience() {
                 <div className="text-ember font-mono text-sm mt-1">
                   {exp.company}
                 </div>
-                <div className="text-cream/40 text-xs font-mono mt-1">{exp.location}</div>
+                <div className="text-cream/60 text-xs font-mono mt-1">{exp.location}</div>
               </div>
 
               <div className={i % 2 === 0 ? 'md:pl-12 mt-4 md:mt-0' : 'md:pr-12 md:text-right mt-4 md:mt-0'}>
@@ -129,7 +129,7 @@ export default function Experience() {
           className="mt-24 pt-16 border-t border-white/5 grid grid-cols-1 md:grid-cols-2 gap-12"
         >
           <div>
-            <div className="font-mono text-xs uppercase tracking-[0.25em] text-cream/40 mb-3">
+            <div className="font-mono text-xs uppercase tracking-[0.25em] text-cream/60 mb-3">
               Education
             </div>
             <h3 className="font-display text-3xl md:text-4xl text-cream leading-tight">
@@ -141,7 +141,7 @@ export default function Experience() {
             </p>
           </div>
           <div>
-            <div className="font-mono text-xs uppercase tracking-[0.25em] text-cream/40 mb-3">
+            <div className="font-mono text-xs uppercase tracking-[0.25em] text-cream/60 mb-3">
               Education
             </div>
             <h3 className="font-display text-3xl md:text-4xl text-cream leading-tight">

@@ -296,7 +296,7 @@ h2 .text-ember { text-shadow: 0 0 10px rgba(255, 43, 214, 0.8), 0 0 24px rgba(25
 }
 
 /* ---------- Avatar ---------- */
-.avatar .av-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: av-draw 0.9s ease-out forwards; }
+.avatar .av-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: av-draw 0.6s ease-out forwards; }
 @keyframes av-draw { to { stroke-dashoffset: 0; } }
 .avatar .av-hair { transform-origin: 200px 60px; animation: av-sway 5s ease-in-out infinite; }
 @keyframes av-sway { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(0.8deg); } }
@@ -316,3 +316,8 @@ h2 .text-ember { text-shadow: 0 0 10px rgba(255, 43, 214, 0.8), 0 0 24px rgba(25
   .avatar * { animation: none !important; stroke-dashoffset: 0 !important; }
   .avatar .av-code { opacity: 0.8; }
 }
+
+/* Phone hero floor scrolls toward the viewer */
+.synth-floor { animation: synth-floor 1.4s linear infinite; }
+@keyframes synth-floor { from { background-position: 0 0; } to { background-position: 0 40px; } }
+@media (prefers-reduced-motion: reduce) { .synth-floor { animation: none; } }
