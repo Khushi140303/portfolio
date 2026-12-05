@@ -31,7 +31,7 @@ const experiences = [
     location: 'Jamshedpur, India',
     period: 'Dec 2025 to Jan 2026',
     bullets: [
-      'Replaced manual stock lookups with a searchable Flask catalog of 4,700+ device models, cutting each search from 2 minutes to under 1.',
+      'Replaced manual stock lookups with a searchable Flask catalog of 4,700+ devices, cutting each search from 2 min to under 1.',
       'Let staff update stock without a developer by adding role-based logins and an admin panel, then training 10+ staff on it.',
     ],
   },
