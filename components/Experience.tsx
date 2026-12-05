@@ -26,24 +26,24 @@ const experiences = [
     ],
   },
   {
+    company: 'Galaxy Infocom Pvt. Ltd.',
+    role: 'Full-Stack Developer',
+    location: 'Jamshedpur, India',
+    period: 'Dec 2025 to Jan 2026',
+    bullets: [
+      'Sped up product lookup from 2 min to under 1 for 25+ users across 4,700+ device models by building a Flask catalog app.',
+      'Onboarded 10+ staff to the system by gathering their requirements on site and training them after launch.',
+    ],
+  },
+  {
     company: 'Mitsui & Co. India Pvt. Ltd.',
     role: 'SDE Intern',
     location: 'New Delhi, India',
-    period: 'Dec 2025 to Jan 2026',
+    period: 'May 2025 to Aug 2025',
     bullets: [
       'Shortened shipment follow-up from 2 days to under 4 hours by replacing 10+ Excel files with a Flask app on SAP data.',
       'Generated 1,500+ trade documents a month with Python templates and SQL lookups, cutting entry errors about 80%.',
       'Gave 30+ managers in 5 business units same-day order and receivables status via REST APIs and Power BI.',
-    ],
-  },
-  {
-    company: 'Galaxy Infocom Pvt. Ltd.',
-    role: 'Full-Stack Developer',
-    location: 'Jamshedpur, India',
-    period: 'May 2025 to Aug 2025',
-    bullets: [
-      'Sped up product lookup from 2 min to under 1 for 25+ users across 4,700+ device models by building a Flask catalog app.',
-      'Onboarded 10+ staff to the system by gathering their requirements on site and training them after launch.',
     ],
   },
   {
