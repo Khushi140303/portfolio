@@ -73,7 +73,7 @@ export default function Skills() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-4">
             <div className="font-mono text-xs uppercase tracking-[0.25em] text-ember mb-4 flex items-center gap-3">
-              <span>(03)</span>
+              <span>(05)</span>
               Toolkit
             </div>
             <h2 className="font-display text-5xl md:text-7xl text-cream leading-[0.95] tracking-tight mb-8">

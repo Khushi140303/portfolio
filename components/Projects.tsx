@@ -171,14 +171,14 @@ export default function Projects() {
     : 0;
 
   return (
-    <section id="work" className="relative py-32 md:py-44 px-6 md:px-10 grid-bg">
+    <section id="projects" className="relative py-32 md:py-44 px-6 md:px-10 grid-bg">
       <div className="max-w-[1600px] mx-auto">
         {/* Section header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
           <div>
             <div className="font-mono text-xs uppercase tracking-[0.25em] text-ember mb-4 flex items-center gap-3">
-              <span>(02)</span>
-              Selected Work
+              <span>(04)</span>
+              Projects
             </div>
             <h2 className="font-display text-6xl md:text-8xl text-cream leading-[0.9] tracking-tight">
               Things <span className="italic">I've built</span>

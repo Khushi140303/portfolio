@@ -1,13 +1,15 @@
 import type { Metadata } from 'next';
-import { Space_Grotesk, Manrope, JetBrains_Mono, Audiowide } from 'next/font/google';
+import { Inter, Audiowide } from 'next/font/google';
 import './globals.css';
 import CustomCursor from '@/components/CustomCursor';
 import ClickRipple from '@/components/ClickRipple';
 import DropletIntro from '@/components/DropletIntro';
 
-const display = Space_Grotesk({
+// Inter for headings, body and labels; Audiowide only for the neon name
+const display = Inter({
   subsets: ['latin'],
-  weight: ['400', '500', '700'],
+  weight: ['400', '500', '600', '700'],
+  style: ['normal', 'italic'],
   variable: '--font-display',
   display: 'swap',
 });
@@ -19,14 +21,15 @@ const neon = Audiowide({
   display: 'swap',
 });
 
-const sans = Manrope({
+const sans = Inter({
   subsets: ['latin'],
   variable: '--font-sans',
   display: 'swap',
 });
 
-const mono = JetBrains_Mono({
+const mono = Inter({
   subsets: ['latin'],
+  weight: ['400', '500'],
   variable: '--font-mono',
   display: 'swap',
 });

@@ -20,7 +20,7 @@ export default function Contact() {
 
       <div className="max-w-[1600px] mx-auto relative">
         <div className="font-mono text-xs uppercase tracking-[0.25em] text-ember mb-4 flex items-center gap-3">
-          <span>(05)</span>
+          <span>(06)</span>
           Contact
         </div>
 
@@ -29,7 +29,7 @@ export default function Contact() {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
-          className="font-display text-[18vw] md:text-[14vw] leading-[0.85] tracking-tighter text-cream"
+          className="font-display text-[13vw] md:text-[8vw] leading-[0.95] tracking-tight text-cream"
         >
           Let's <span className="italic text-ember">build</span>
           <br />

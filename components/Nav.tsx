@@ -3,10 +3,11 @@ import { motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
 
 const links = [
-  { href: '#work', label: 'Work' },
   { href: '#about', label: 'About' },
-  { href: '#skills', label: 'Skills' },
+  { href: '#education', label: 'Education' },
   { href: '#experience', label: 'Experience' },
+  { href: '#projects', label: 'Projects' },
+  { href: '#skills', label: 'Skills' },
   { href: '#contact', label: 'Contact' },
 ];
 

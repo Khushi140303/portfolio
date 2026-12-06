@@ -116,8 +116,8 @@ export default function Hero() {
             transition={{ delay: 1.4, duration: 0.6 }}
             className="flex flex-wrap gap-3"
           >
-            <a href="#work" className="btn-neon-pink font-mono text-xs uppercase tracking-[0.18em] px-5 py-3 rounded-full">
-              View work
+            <a href="#projects" className="btn-neon-pink font-mono text-xs uppercase tracking-[0.18em] px-5 py-3 rounded-full">
+              View projects
             </a>
             <a
               href="/Khushi_Agarwal_Resume.pdf"

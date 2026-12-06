@@ -292,7 +292,7 @@ body {
 .btn-neon-blue:hover { box-shadow: inset 0 0 16px rgba(34, 211, 255, 0.3), 0 0 26px rgba(34, 211, 255, 0.7); transform: translateY(-2px); }
 
 /* Section heading accents glow softly */
-h2 .text-ember { text-shadow: 0 0 10px rgba(255, 43, 214, 0.8), 0 0 24px rgba(255, 43, 214, 0.45); }
+h2 .text-ember { text-shadow: 0 0 8px rgba(255, 43, 214, 0.3); }
 
 @media (prefers-reduced-motion: reduce) {
   .flicker-on, .caret, .glitch:hover::before, .glitch:hover::after { animation: none !important; }
@@ -324,3 +324,9 @@ h2 .text-ember { text-shadow: 0 0 10px rgba(255, 43, 214, 0.8), 0 0 24px rgba(25
 .synth-floor { animation: synth-floor 1.4s linear infinite; }
 @keyframes synth-floor { from { background-position: 0 0; } to { background-position: 0 40px; } }
 @media (prefers-reduced-motion: reduce) { .synth-floor { animation: none; } }
+
+/* ---------- Readability: Inter everywhere, labels in normal case ---------- */
+.font-display { font-weight: 600; letter-spacing: -0.02em; }
+.font-mono { text-transform: none !important; letter-spacing: 0.01em !important; font-weight: 500; }
+.font-mono.text-\[10px\], .font-mono.text-\[11px\] { font-size: 12px !important; }
+.font-mono.text-xs { font-size: 13px !important; }
