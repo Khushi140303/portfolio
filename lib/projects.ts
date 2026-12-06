@@ -85,6 +85,7 @@ export const projects: Project[] = [
     stack: ['Python', 'Django', 'React', 'Neo4j', 'Qdrant', 'Azure OpenAI'],
     year: '2026',
     github: 'https://github.com/Khushi140303/findash-showcase',
+    live: 'https://findash-612y.onrender.com',
     how: [
       'Qdrant finds filing passages that match the question; a Neo4j graph links companies to their filings so two-filing questions can be answered; MongoDB holds each filing\'s company, date and type.',
       'A chat router sends filing questions to GraphRAG and everything else to a general chatbot. If no filing matches, it says so instead of guessing.',
