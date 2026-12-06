@@ -32,7 +32,7 @@ const experiences = [
     period: 'Dec 2025 to Jan 2026',
     bullets: [
       'Replaced manual stock lookups with a searchable Flask catalog of 4,700+ devices, cutting each search from 2 minutes to under 1 minute.',
-      'Let staff update stock without a developer by adding role-based logins and an admin panel, then training 10+ staff on it.',
+      'Built role-based logins and an admin panel for stock updates, then trained 10+ staff to manage inventory without a developer.',
     ],
   },
   {
