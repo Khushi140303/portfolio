@@ -1,7 +1,11 @@
 'use client';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState } from 'react';
-import { useSkillFilter } from '@/lib/skillFilter';
+import { useSkillFilter, projectMatchesSkill } from '@/lib/skillFilter';
+import { projects } from '@/lib/projects';
+
+// How many projects use a skill; skills with none are shown but not clickable
+const projectCount = (skill: string) => projects.filter((p) => projectMatchesSkill(p.stack, skill)).length;
 
 type Category = 'Languages' | 'ML & AI' | 'Big Data' | 'Cloud & Tools' | 'Data Science';
 
@@ -62,7 +66,7 @@ export default function Skills() {
     setActiveSkill(skillName);
     // Smooth scroll to projects after a tiny delay so the highlight is visible
     setTimeout(() => {
-      const el = document.getElementById('work');
+      const el = document.getElementById('projects');
       if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, 100);
   };
@@ -126,27 +130,30 @@ export default function Skills() {
                 transition={{ duration: 0.4 }}
                 className="space-y-5"
               >
-                {skills[active].map((s, i) => (
+                {skills[active].map((s, i) => {
+                  const count = projectCount(s.name);
+                  return (
                   <motion.button
                     key={s.name}
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: i * 0.05 }}
-                    onClick={() => handleSkillClick(s.name)}
-                    data-cursor="hover"
-                    className={`group w-full text-left transition-all duration-300 ${
+                    onClick={count > 0 ? () => handleSkillClick(s.name) : undefined}
+                    disabled={count === 0}
+                    data-cursor={count > 0 ? 'hover' : undefined}
+                    className={`group w-full text-left transition-all duration-300 disabled:cursor-default ${
                       activeSkill === s.name ? 'opacity-100' : 'opacity-100 hover:opacity-100'
                     }`}
                   >
                     <div className="flex justify-between items-baseline mb-2">
                       <span className={`font-display text-2xl md:text-3xl transition-colors ${
-                        activeSkill === s.name ? 'text-ember' : 'text-cream group-hover:text-ember'
+                        activeSkill === s.name ? 'text-ember' : count > 0 ? 'text-cream group-hover:text-ember' : 'text-cream'
                       }`}>
                         {s.name}
                       </span>
                       <div className="flex items-center gap-3">
                         <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-cream/50 opacity-0 group-hover:opacity-100 transition-opacity">
-                          See projects →
+                          {count > 0 ? `See ${count} ${count === 1 ? 'project' : 'projects'} →` : ''}
                         </span>
                         <span className="font-mono text-xs text-cream/60">{s.level}</span>
                       </div>
@@ -160,7 +167,8 @@ export default function Skills() {
                       />
                     </div>
                   </motion.button>
-                ))}
+                  );
+                })}
               </motion.div>
             </AnimatePresence>
           </div>

@@ -154,7 +154,6 @@ export const projects: Project[] = [
     stack: ['Python', 'Pandas', 'Plotly Dash', 'Render'],
     year: '2026',
     github: 'https://github.com/Khushi140303/mp2-brooklyn-dashboard',
-    live: 'https://mp2-brooklyn-dashboard.onrender.com',
     accent: 'sky',
     category: 'Data & ML',
   },

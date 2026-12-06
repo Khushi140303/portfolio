@@ -37,14 +37,16 @@ export function normalizeSkill(s: string): string {
  */
 const SKILL_ALIASES: Record<string, string[]> = {
   'google cloud platform': ['gcp', 'dataproc'],
-  'aws (lightsail)': ['aws', 'aws lightsail', 'lightsail'],
+  'aws (lambda, ecs fargate)': ['aws lambda', 'ecs fargate', 'aws'],
+  'sql': ['postgresql', 'sqlite'],
+  'javascript / typescript': ['express.js', 'react', 'chrome extension'],
   'tensorflow / keras': ['tensorflow', 'keras'],
   'hadoop / hdfs': ['hadoop', 'hdfs'],
   'git / github': ['git', 'github'],
   'hubspot cms / hubl': ['hubspot', 'hubspot cms', 'hubl'],
   'arimax / time series': ['arimax'],
   'matplotlib': ['matplotlib'],
-  'rest apis': ['rest', 'rest api', 'rest apis'],
+  'rest apis': ['rest', 'rest api', 'rest apis', 'flask', 'fastapi', 'express.js'],
 };
 
 /**

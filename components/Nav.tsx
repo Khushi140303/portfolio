@@ -13,6 +13,7 @@ const links = [
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -60,8 +61,52 @@ export default function Nav() {
           >
             Let's talk
           </a>
+          {/* Menu button for phones, where the links above are hidden */}
+          <button
+            type="button"
+            onClick={() => setOpen((o) => !o)}
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+            className="md:hidden w-10 h-10 grid place-items-center border border-cream/20 rounded-full"
+          >
+            <span className="relative block w-4 h-3">
+              <span className={`absolute left-0 right-0 h-px bg-cream transition-all ${open ? 'top-1.5 rotate-45' : 'top-0'}`} />
+              <span className={`absolute left-0 right-0 top-1.5 h-px bg-cream transition-opacity ${open ? 'opacity-0' : ''}`} />
+              <span className={`absolute left-0 right-0 h-px bg-cream transition-all ${open ? 'top-1.5 -rotate-45' : 'top-3'}`} />
+            </span>
+          </button>
         </div>
       </div>
+
+      {open && (
+        <div className="md:hidden mx-4 mt-3 rounded-2xl border border-white/10 bg-ink/95 backdrop-blur-xl p-4">
+          <ul className="flex flex-col">
+            {links.map((l, i) => (
+              <li key={l.href}>
+                <a
+                  href={l.href}
+                  onClick={() => setOpen(false)}
+                  className="flex items-center gap-3 py-3 text-base text-cream/90 border-b border-white/5"
+                >
+                  <span className="text-ember font-mono text-sm">0{i + 1}</span>
+                  {l.label}
+                </a>
+              </li>
+            ))}
+            <li>
+              <a
+                href="/Khushi_Agarwal_Resume.pdf"
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => setOpen(false)}
+                className="flex items-center gap-3 py-3 text-base text-cream/90"
+              >
+                <span className="text-ember">↓</span> Resume
+              </a>
+            </li>
+          </ul>
+        </div>
+      )}
     </motion.nav>
   );
 }
