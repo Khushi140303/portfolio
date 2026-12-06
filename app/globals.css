@@ -212,12 +212,12 @@ body {
 
 /* ---------- Neon layer (balanced: glow on headings, buttons and hovers) ---------- */
 .neon-pink {
-  color: #ffe6fa;
-  text-shadow: 0 0 4px #ff2bd6, 0 0 14px #ff2bd6, 0 0 34px rgba(255, 43, 214, 0.7);
+  color: #f7a8e8;
+  text-shadow: 0 0 2px rgba(255, 43, 214, 0.6), 0 0 12px rgba(255, 43, 214, 0.28);
 }
 .neon-blue {
-  color: #e2f9ff;
-  text-shadow: 0 0 4px #22d3ff, 0 0 14px #22d3ff, 0 0 34px rgba(34, 211, 255, 0.7);
+  color: #a6ecfb;
+  text-shadow: 0 0 2px rgba(34, 211, 255, 0.6), 0 0 12px rgba(34, 211, 255, 0.28);
 }
 
 /* A sign buzzing on once, then a rare flicker */

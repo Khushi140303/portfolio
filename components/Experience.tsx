@@ -10,8 +10,8 @@ const experiences = [
     bullets: [
       'Delivered 5,000+ live job listings to GoElite\'s iOS and Android apps by building a Flask REST API with full-text search.',
       'Cut first reply to new leads from 1 day to 2 minutes by shipping a production WhatsApp agent on Claude and HubSpot.',
-      'Reduced dashboard build time from 20 hours to under 5 with a Claude agent that checks every metric before publishing.',
-      'Recovered a 16% enrollment undercount and cut failed syncs 90% by tracing duplicate records and adding retry/backoff.',
+      'Reduced dashboard build time from 20 hours to under 5 hours with a Claude agent that checks every metric before publishing.',
+      'Recovered a 16% enrollment undercount and cut failed syncs by 90% by tracing duplicate records and adding retry/backoff.',
       'Translated marketing and business development needs into 20+ dashboard tabs for 25+ users by writing specs and working with global tech team members.',
     ],
   },
@@ -22,7 +22,7 @@ const experiences = [
     period: 'Sep 2025 to Present',
     bullets: [
       'Coached 30+ students on algorithms and secured 54 industry judges from 110+ alumni through 1:1 sessions and outreach.',
-      'Trimmed admin work 40% for bootcamps serving 500+ students by automating attendance and milestones in Python.',
+      'Trimmed admin work by 40% for bootcamps serving 500+ students by automating attendance and milestones in Python.',
     ],
   },
   {
@@ -31,7 +31,7 @@ const experiences = [
     location: 'Jamshedpur, India',
     period: 'Dec 2025 to Jan 2026',
     bullets: [
-      'Replaced manual stock lookups with a searchable Flask catalog of 4,700+ devices, cutting each search from 2 min to under 1.',
+      'Replaced manual stock lookups with a searchable Flask catalog of 4,700+ devices, cutting each search from 2 minutes to under 1 minute.',
       'Let staff update stock without a developer by adding role-based logins and an admin panel, then training 10+ staff on it.',
     ],
   },
@@ -43,7 +43,7 @@ const experiences = [
     bullets: [
       'Shortened shipment follow-up from 2 days to under 4 hours by replacing 10+ Excel files with a Flask app on SAP data.',
       'Generated 1,500+ trade documents a month with Python templates and SQL lookups, cutting entry errors about 80%.',
-      'Gave 30+ managers in 5 business units same-day order and receivables status via REST APIs and Power BI.',
+      'Gave 30+ managers across 5 business units same-day order and receivables status via REST APIs and Power BI.',
     ],
   },
   {

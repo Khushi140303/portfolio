@@ -1,7 +1,7 @@
 'use client';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useRef, useState } from 'react';
-import { projects, type Project } from '@/lib/projects';
+import { projects, projectGroups, type Project } from '@/lib/projects';
 import { useSkillFilter, projectMatchesSkill } from '@/lib/skillFilter';
 
 const accentMap = {
@@ -33,7 +33,6 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 
   const reset = () => setTransform('translate(0px, 0px)');
 
-  const isLarge = project.featured;
 
   return (
     <motion.div
@@ -49,13 +48,11 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       onMouseMove={handleMouseMove}
       onMouseLeave={reset}
       data-cursor="hover"
-      className={`relative group border rounded-2xl p-6 md:p-8 bg-gradient-to-br from-white/[0.02] to-transparent transition-all duration-500 overflow-hidden ${
+      className={`relative group border rounded-2xl p-6 md:p-8 pb-20 md:pb-24 bg-gradient-to-br from-white/[0.02] to-transparent transition-all duration-500 overflow-hidden ${
         isMatch ? 'border-current' : isDimmed ? 'border-white/5' : `border-white/10 ${accent.border}`
-      } ${
-        isLarge ? 'lg:col-span-2 lg:row-span-1' : ''
       }`}
       style={{
-        minHeight: isLarge ? 360 : 320,
+        minHeight: 340,
         boxShadow: isMatch ? `0 0 0 1px ${accent.color}, 0 0 60px -10px ${accent.color}80` : undefined,
         borderColor: isMatch ? accent.color : undefined,
       }}
@@ -82,17 +79,17 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       {/* Number + category */}
       <div className="flex items-start justify-between mb-6 relative" style={{ transform }}>
         <div className={`font-mono text-xs uppercase tracking-[0.25em] ${accent.text}`}>
-          [{project.num}] {project.category}
+          [{project.num}]
         </div>
         <div className="font-mono text-xs text-cream/60">{project.year}</div>
       </div>
 
       {/* Title */}
       <div style={{ transform }}>
-        <h3 className={`font-display ${isLarge ? 'text-5xl md:text-6xl' : 'text-4xl md:text-5xl'} text-cream leading-[0.95] mb-3`}>
+        <h3 className="font-display text-3xl md:text-4xl text-cream leading-[1.05] mb-2">
           {project.title}
         </h3>
-        <p className="text-cream/60 text-base md:text-lg italic font-display mb-5">{project.tagline}</p>
+        <p className={`font-display text-lg md:text-xl ${accent.text} mb-5`}>{project.tagline}</p>
       </div>
 
       {/* Description */}
@@ -122,7 +119,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 
       {/* How it works */}
       {project.how && (
-        <details className="group/how mb-14">
+        <details className="group/how mb-2">
           <summary className={`list-none cursor-pointer font-mono text-[11px] uppercase tracking-[0.2em] ${accent.text} inline-flex items-center gap-2`}>
             <span className="transition-transform group-open/how:rotate-90">▸</span> How it works
           </summary>
@@ -232,11 +229,25 @@ export default function Projects() {
           )}
         </AnimatePresence>
 
-        {/* Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-5">
-          {projects.map((p, i) => (
-            <ProjectCard key={p.num} project={p} index={i} />
-          ))}
+        {/* Grouped grids: one row of same-size cards per group */}
+        <div>
+          {projectGroups.map((group) => {
+            const items = projects.filter((p) => p.category === group);
+            return (
+              <div key={group} className="mb-20 last:mb-0">
+                <div className="flex items-center gap-4 mb-6">
+                  <h3 className="font-mono text-xs md:text-sm uppercase tracking-[0.25em] text-cream/80">{group}</h3>
+                  <span className="h-px flex-1 bg-white/10" />
+                  <span className="font-mono text-xs text-cream/50">{items.length} projects</span>
+                </div>
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                  {items.map((p, i) => (
+                    <ProjectCard key={p.num} project={p} index={i} />
+                  ))}
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>
