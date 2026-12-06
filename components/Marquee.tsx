@@ -8,13 +8,13 @@ const items = [
 
 export default function Marquee() {
   return (
-    <div className="border-y border-white/5 py-6 overflow-hidden bg-ink relative">
+    <div className="border-y border-white/5 py-3 md:py-4 overflow-hidden bg-ink relative">
       <div className="marquee-track animate-marquee">
         {[...items, ...items, ...items, ...items].map((item, i) => (
           <span
             key={i}
-            className={`font-display text-3xl md:text-5xl ${
-              item === '◆' ? 'text-ember text-xl md:text-2xl' : 'text-cream/60 italic'
+            className={`font-sans font-medium text-base md:text-2xl ${
+              item === '◆' ? 'text-ember/70 !text-[10px] md:!text-xs' : 'text-cream/45'
             }`}
           >
             {item}
