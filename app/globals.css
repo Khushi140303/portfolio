@@ -67,11 +67,14 @@ body {
 /* Liquid cursor: blobs merged by the #goo SVG filter */
 .goo-cursor {
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
+  width: 320px;
+  height: 320px;
   pointer-events: none;
   z-index: 9999;
   filter: url(#goo);
-  mix-blend-mode: difference;
+  will-change: transform;
 }
 .goo-blob:nth-child(even) { background: var(--sky); }
 .goo-blob {

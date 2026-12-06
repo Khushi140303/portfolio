@@ -30,33 +30,52 @@ export default function CustomCursor() {
     const onMove = (e: MouseEvent) => {
       mx = e.clientX;
       my = e.clientY;
+      wake();
     };
     const onOver = (e: MouseEvent) => {
       hover = !!(e.target as HTMLElement).closest('a, button, [data-cursor="hover"]');
+      wake();
     };
     const onLeave = () => {
       mx = my = -100;
+      wake();
     };
 
+    // The goo filter only runs inside a small box that follows the drop,
+    // and the loop stops once the drop has caught up with the mouse.
+    const BOX = 320;
+    let running = false;
     const tick = () => {
       let x = mx, y = my;
+      let moving = false;
+      const hx = pts[0].x, hy = pts[0].y;
+      root.style.transform = `translate(${hx - BOX / 2}px, ${hy - BOX / 2}px)`;
       pts.forEach((p, i) => {
         const ease = reduced ? 1 : i === 0 ? 0.35 : 0.42;
-        p.x += (x - p.x) * ease;
-        p.y += (y - p.y) * ease;
+        const dx = x - p.x, dy = y - p.y;
+        if (Math.abs(dx) > 0.3 || Math.abs(dy) > 0.3) moving = true;
+        p.x += dx * ease;
+        p.y += dy * ease;
         const base = i === 0 ? (hover ? 46 : 18) : Math.max(4, 16 - i * 1.4);
-        dots[i].style.transform = `translate(${p.x - base / 2}px, ${p.y - base / 2}px)`;
+        dots[i].style.transform = `translate(${p.x - hx + BOX / 2 - base / 2}px, ${p.y - hy + BOX / 2 - base / 2}px)`;
         dots[i].style.width = dots[i].style.height = `${base}px`;
         x = p.x;
         y = p.y;
       });
-      raf = requestAnimationFrame(tick);
+      if (moving) raf = requestAnimationFrame(tick);
+      else running = false;
+    };
+    const wake = () => {
+      if (!running) {
+        running = true;
+        raf = requestAnimationFrame(tick);
+      }
     };
 
     window.addEventListener('mousemove', onMove);
     window.addEventListener('mouseover', onOver);
     document.addEventListener('mouseleave', onLeave);
-    raf = requestAnimationFrame(tick);
+    wake();
     return () => {
       window.removeEventListener('mousemove', onMove);
       window.removeEventListener('mouseover', onOver);

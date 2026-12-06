@@ -1,8 +1,9 @@
 'use client';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Sparkles } from '@react-three/drei';
-import { useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
+import StaticSynthwave from './StaticSynthwave';
 
 /*
   Synthwave hero: a striped neon sun sinking behind wireframe mountains,
@@ -113,21 +114,66 @@ function Parallax() {
 
 export default function HeroScene() {
   const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const box = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(true);
+  const [ready, setReady] = useState(false);
+  const [placeholder, setPlaceholder] = useState(true);
+  useEffect(() => {
+    if (!ready) return;
+    const t = setTimeout(() => setPlaceholder(false), 900);
+    return () => clearTimeout(t);
+  }, [ready]);
+
+  useEffect(() => {
+    // Stop drawing when the hero is scrolled away or the tab is hidden
+    const el = box.current;
+    let onScreen = true;
+    const update = () => setVisible(onScreen && document.visibilityState === 'visible');
+    const io = new IntersectionObserver(([e]) => {
+      onScreen = e.isIntersecting;
+      update();
+    });
+    if (el) io.observe(el);
+    document.addEventListener('visibilitychange', update);
+    // Wait for the intro to finish (or skip) before starting the scene
+    const start = () => setReady(true);
+    let seen = false;
+    try {
+      seen = sessionStorage.getItem('avatar-intro') === '1';
+    } catch {}
+    const t = setTimeout(start, seen ? 0 : 2700);
+    window.addEventListener('pointerdown', start, { once: true });
+    window.addEventListener('keydown', start, { once: true });
+    return () => {
+      io.disconnect();
+      document.removeEventListener('visibilitychange', update);
+      clearTimeout(t);
+      window.removeEventListener('pointerdown', start);
+      window.removeEventListener('keydown', start);
+    };
+  }, []);
+
   return (
-    <div className="absolute inset-0 -z-0">
+    <div ref={box} className="absolute inset-0 -z-0">
+      {/* Light CSS version shows while the 3D scene loads, then fades out under it */}
+      {placeholder && <StaticSynthwave />}
+      <div className="absolute inset-0 transition-opacity duration-700" style={{ opacity: ready ? 1 : 0 }}>
+      {ready && (
       <Canvas
         camera={{ position: [0, 0.3, 6], fov: 55 }}
-        dpr={[1, 2]}
-        gl={{ antialias: true, alpha: true }}
-        frameloop={reduced ? 'demand' : 'always'}
+        dpr={[1, 1.25]}
+        gl={{ antialias: false, alpha: true, powerPreference: 'high-performance' }}
+        frameloop={reduced ? 'demand' : visible ? 'always' : 'never'}
       >
         <fog attach="fog" args={['#06060a', 10, 30]} />
         <Sun />
         <Mountains />
         <GridFloor />
-        <Sparkles count={120} scale={[30, 8, 10]} position={[0, 4, -10]} size={2} speed={0.3} color="#eef0ff" opacity={0.7} />
+        <Sparkles count={70} scale={[30, 8, 10]} position={[0, 4, -10]} size={2} speed={0.3} color="#eef0ff" opacity={0.7} />
         <Parallax />
       </Canvas>
+      )}
+      </div>
     </div>
   );
 }
