@@ -12,7 +12,7 @@ type Category = 'Languages' | 'ML & AI' | 'Big Data' | 'Cloud & Tools' | 'Data S
 const skills: Record<Category, { name: string; level: number }[]> = {
   Languages: [
     { name: 'Python', level: 95 },
-    { name: 'JavaScript / TypeScript', level: 90 },
+    { name: 'JavaScript', level: 90 },
     { name: 'SQL', level: 88 },
     { name: 'Java', level: 82 },
     { name: 'Scala', level: 78 },

@@ -39,7 +39,7 @@ const SKILL_ALIASES: Record<string, string[]> = {
   'google cloud platform': ['gcp', 'dataproc'],
   'aws (lambda, ecs fargate)': ['aws lambda', 'ecs fargate', 'aws'],
   'sql': ['postgresql', 'sqlite'],
-  'javascript / typescript': ['express.js', 'react', 'chrome extension'],
+  'javascript': ['express.js', 'react', 'chrome extension'],
   'tensorflow / keras': ['tensorflow', 'keras'],
   'hadoop / hdfs': ['hadoop', 'hdfs'],
   'git / github': ['git', 'github'],

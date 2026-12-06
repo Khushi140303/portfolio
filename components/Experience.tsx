@@ -12,7 +12,7 @@ const experiences = [
       'Cut first reply to new leads from 1 day to 2 minutes by shipping a production WhatsApp agent on Claude and HubSpot.',
       'Reduced dashboard build time from 20 hours to under 5 hours with a Claude agent that checks every metric before publishing.',
       'Recovered a 16% enrollment undercount and cut failed syncs by 90% by tracing duplicate records and adding retry/backoff.',
-      'Translated marketing and business development needs into 20+ dashboard tabs for 25+ users by writing specs and working with global tech team members.',
+      'Translated marketing and business development needs into 20+ dashboard tabs for 25+ users via specs for global tech teams.',
     ],
   },
   {

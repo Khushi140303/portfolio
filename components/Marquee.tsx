@@ -2,7 +2,7 @@
 
 const items = [
   'Backend', '◆', 'Data Pipelines', '◆', 'Distributed Systems', '◆', 'AI Agents', '◆',
-  'Quantitative Research', '◆', 'NYU Tandon', '◆', 'Python · Scala · TypeScript', '◆',
+  'Quantitative Research', '◆', 'NYU Tandon', '◆', 'Python · SQL · Scala', '◆',
   'React · Next.js · Flask', '◆', 'BigQuery · GCP · AWS', '◆',
 ];
 
