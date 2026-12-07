@@ -22,7 +22,6 @@ export const projects: Project[] = [
       'Delivered 5,000+ live job listings to GoElite\'s iOS and Android apps by building a Flask REST API on Cloud Run and Cloud SQL with 13 filters and full-text search, fed by a daily pipeline that vets 2,100+ postings a week.',
     stack: ['Python', 'Flask', 'PostgreSQL', 'Cloud Run', 'Cloud Scheduler', 'GCP'],
     year: '2026',
-    github: 'https://github.com/Khushi140303/goelite-job-scraper',
     how: [
       'Cloud Scheduler starts a Cloud Run Job once a day that runs 87 search queries and vets about 2,100 postings a week.',
       'Postings pass a 30+ employer blocklist and 4 filters: duplicates, stale posts, low quality and a per-company cap.',

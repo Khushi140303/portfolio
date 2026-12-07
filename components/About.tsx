@@ -90,8 +90,8 @@ export default function About() {
                   Previously
                 </div>
                 <p className="text-cream/80 text-base md:text-lg leading-relaxed">
-                  Built a Flask catalog system for Galaxy Infocom, automated resume screening at
-                  Mitsui, and TA'd Causal Inference for 185 students. Presidential Honors Scholar
+                  Built a Flask catalog system for Galaxy Infocom, a Flask shipment tracker on SAP
+                  at Mitsui, and TA'd Causal Inference for 185 students. Presidential Honors Scholar
                   at NYU with ML/NLP research on box office prediction.
                 </p>
               </motion.div>
